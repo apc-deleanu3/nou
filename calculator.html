@@ -1,0 +1,91 @@
+---
+layout: baza
+title: "Cât mă costă reparațiile?"
+description: "Costul reparațiilor la str. Liviu Deleanu 3, împărțit pe apartamente după suprafață: partea apartamentului dvs. și o simulare."
+meniu: plati
+scripts: [calculator.js]
+---
+  <nav class="crumbs"><a href="{{ site.baseurl }}/#reparatii"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-arrow-left"/></svg><span lang="ro">Pagina blocului</span><span lang="ru">Страница дома</span></a></nav>
+
+  <main id="main" tabindex="-1">
+  <h1 lang="ro">Cât mă costă reparațiile?</h1>
+  <h1 lang="ru">Во сколько мне обойдётся ремонт?</h1>
+  <p lang="ro">Costul fiecărei lucrări se împarte între apartamente proporțional cu suprafața. Dacă Adunarea Generală hotărăște ca o lucrare să fie plătită doar de o scară, costul se împarte între apartamentele acelei scări.</p>
+  <p lang="ru">Стоимость каждой работы делится между квартирами пропорционально площади. Если Общее собрание решит, что работу оплачивает только один подъезд, стоимость делится между квартирами этого подъезда.</p>
+
+  <div class="panel">
+    <div class="field">
+      <label for="ap"><span lang="ro">Numărul apartamentului</span><span lang="ru">Номер квартиры</span></label>
+      <input id="ap" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex. 45">
+    </div>
+    <div class="ap-pick" id="ap-pick" aria-live="polite" hidden></div>
+    <p class="hint" id="ap-info" aria-live="polite"></p>
+    <p class="hint remember"><span lang="ro">Numărul apartamentului și simularea rămân doar pe acest dispozitiv; nu se trimit nicăieri.</span><span lang="ru">Номер квартиры и расчёт сохраняются только на этом устройстве и никуда не отправляются.</span> <button class="linkbtn" type="button" data-forget="ap"><span lang="ro">Uitați apartamentul și simularea</span><span lang="ru">Забыть квартиру и расчёт</span></button></p>
+  </div>
+
+  <div class="panel" id="official">
+    <h2 lang="ro">Lucrările aprobate</h2>
+    <h2 lang="ru">Утверждённые работы</h2>
+    <div id="off-none">
+      <p lang="ro">Lista oficială a lucrărilor se publică aici după aprobarea de către Adunarea Generală.</p>
+      <p lang="ru">Официальный список работ будет опубликован здесь после утверждения Общим собранием.</p>
+      <p lang="ro">Între timp puteți face o simulare: adăugați o lucrare și vedeți cum s-ar împărți costul.</p>
+      <p lang="ru">А пока можно сделать расчёт на примере: добавьте работу и посмотрите, как разделится стоимость.</p>
+      <button class="btn ghost" type="button" id="open-sim"><span lang="ro">Deschideți simularea</span><span lang="ru">Открыть расчёт</span></button>
+    </div>
+    <div id="off-some" hidden>
+      <ul class="works" id="off-list"></ul>
+      <h3 lang="ro">Partea apartamentului dvs.</h3>
+      <h3 lang="ru">Доля вашей квартиры</h3>
+      <div id="off-mine" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <details class="panel" id="sim">
+    <summary><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-chevron-right"/></svg><span lang="ro">Simulare: adăugați lucrări și vedeți calculul</span><span lang="ru">Расчёт на примере: добавьте работы</span></summary>
+    <p class="hint" lang="ro">O simulare nu este o decizie a asociației. Datele rămân doar pe acest dispozitiv.</p>
+    <p class="hint" lang="ru">Расчёт на примере — не решение ассоциации. Данные остаются только на этом устройстве.</p>
+    <div id="work-list"></div>
+    <button class="btn ghost" id="add" type="button"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-plus"/></svg><span lang="ro">Adăugați o lucrare</span><span lang="ru">Добавить работу</span></button>
+    <div class="row">
+      <div>
+        <label for="fund"><span lang="ro">Acoperit din fondul de reparație (lei)</span><span lang="ru">Покрывается из фонда ремонта (лей)</span></label>
+        <input id="fund" type="number" min="0" step="100" value="0" inputmode="decimal">
+      </div>
+      <div>
+        <label for="months"><span lang="ro">Plată în rate (luni)</span><span lang="ru">Рассрочка (месяцев)</span></label>
+        <input id="months" type="number" min="1" max="60" step="1" value="1" inputmode="numeric">
+      </div>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div><span class="k" lang="ro">Total lucrări</span><span class="k" lang="ru">Стоимость работ</span><span class="v" id="t-total">0,00 lei</span></div>
+      <div><span class="k" lang="ro">De împărțit între proprietari</span><span class="k" lang="ru">К распределению</span><span class="v" id="t-split">0,00 lei</span></div>
+      <div><span class="k" lang="ro">În medie pe m²</span><span class="k" lang="ru">В среднем за м²</span><span class="v" id="t-m2">0,00 lei</span></div>
+    </div>
+    <h3 lang="ro">Partea apartamentului dvs. în simulare</h3>
+    <h3 lang="ru">Доля вашей квартиры в расчёте</h3>
+    <div id="sim-mine" aria-live="polite"></div>
+  </details>
+
+  <details class="panel" id="all-ap">
+    <summary><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-chevron-right"/></svg><span lang="ro">Toate apartamentele (tabel și CSV)</span><span lang="ru">Все квартиры (таблица и CSV)</span></summary>
+    <p class="hint" lang="ro">Rezultatul simulării de mai sus, pentru fiecare apartament.</p>
+    <p class="hint" lang="ru">Результат расчёта выше для каждой квартиры.</p>
+    <p><button class="btn ghost" id="csv" type="button"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-download"/></svg><span lang="ro">Descărcați CSV</span><span lang="ru">Скачать CSV</span></button></p>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="Toate apartamentele / Все квартиры">
+    <table class="tbl" id="all">
+      <thead><tr>
+        <th><span lang="ro">Ap.</span><span lang="ru">Кв.</span></th>
+        <th><span lang="ro">Scara</span><span lang="ru">Подъезд</span></th>
+        <th class="num">m²</th>
+        <th class="num"><span lang="ro">Total (lei)</span><span lang="ru">Всего (лей)</span></th>
+        <th class="num"><span lang="ro">Pe lună</span><span lang="ru">В месяц</span></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <p class="hint" lang="ro">Sumele sunt rotunjite la bani; totalul pe apartamente poate diferi cu câțiva bani de costul lucrărilor.</p>
+    <p class="hint" lang="ru">Суммы округлены до бань; итог по квартирам может отличаться на несколько бань.</p>
+  </details>
+
+  </main>

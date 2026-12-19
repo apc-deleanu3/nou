@@ -1,0 +1,16 @@
+---
+layout: baza
+---
+  <nav class="crumbs">
+    <a href="{{ site.baseurl }}/documente.html"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-arrow-left"/></svg><span lang="ro">Toate documentele</span><span lang="ru">Все документы</span></a>
+    <button class="linkbtn print" type="button" data-print><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-printer"/></svg> <span lang="ro">Tipăriți</span><span lang="ru">Печать</span></button>
+  </nav>
+  <main id="main" tabindex="-1">
+{% assign nw = '<span class="nw">A0120-0351</span>' %}{% if page.title_ru %}  <h1><span lang="ro">{{ page.title | replace: 'A0120-0351', nw }}</span><span lang="ru">{{ page.title_ru | replace: 'A0120-0351', nw }}</span></h1>
+  <p class="muted" lang="ru">Официальный текст документа — на румынском языке. Сначала — краткое содержание по-русски.</p>
+{% else %}  <h1>{{ page.title | replace: 'A0120-0351', nw }}</h1>
+{% endif %}{% include stare.html %}
+  <article class="doc"><div class="doc-body" lang="ro">
+{{ content }}
+  </div></article>
+  </main>

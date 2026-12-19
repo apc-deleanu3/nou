@@ -1,0 +1,8 @@
+[
+  { "id": "acasa", "url": "/", "icon": "i-home", "ro": "Acasă", "ru": "Главная" },
+  { "id": "adunari", "url": "/adunari.html", "icon": "i-checkbox", "ro": "Adunări", "ru": "Собрания" },
+  { "id": "plati", "url": "/bani.html", "icon": "i-coin", "ro": "Plăți", "ru": "Платежи" },
+  { "id": "documente", "url": "/documente.html", "icon": "i-file-text", "ro": "Documente", "ru": "Документы" },
+  { "id": "avarii", "url": "/#avarii", "icon": "i-phone-call", "ro": "Avarii", "ru": "Аварии" },
+  { "id": "contact", "url": "#contact", "icon": "i-mail", "ro": "Contact", "ru": "Контакты" }
+]

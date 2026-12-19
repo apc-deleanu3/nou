@@ -1,0 +1,52 @@
+---
+layout: baza
+title: Sugestii
+description: "Trimiteți asociației de proprietari de pe str. Liviu Deleanu 3 o sugestie sau o observație, fără nume și fără apartament."
+meniu: contact
+scripts: [sugestii.js]
+# formularul trimite mesajul la aplicația Google Apps Script a asociației, numai la „Trimiteți mesajul”
+csp_connect: "https://script.google.com https://script.googleusercontent.com"
+---
+  <nav class="crumbs"><a href="{{ site.baseurl }}/#contact"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-arrow-left"/></svg><span lang="ro">Pagina blocului</span><span lang="ru">Страница дома</span></a></nav>
+
+  <main id="main" tabindex="-1">
+  <h1 lang="ro">Sugestii și observații</h1>
+  <h1 lang="ru">Предложения и замечания</h1>
+  <p lang="ro">Spuneți-ne ce merge bine, ce nu merge și ce ați schimba în bloc sau pe acest site. Mesajul este <strong>anonim</strong>: nu cerem date personale și nu înregistrăm adresa IP.</p>
+  <p lang="ru">Расскажите, что работает хорошо, что не работает и что бы вы изменили в доме или на этом сайте. Сообщение <strong>анонимно</strong>: мы не спрашиваем персональные данные и не записываем IP-адрес.</p>
+
+  <!-- data-endpoint: adresa aplicației web Google Apps Script (…/exec). Cât timp este goală, formularul
+       nu se arată și pagina trimite la e-mail. Nimic nu pleacă spre Google înainte de „Trimiteți mesajul”. -->
+  <form class="panel msg" id="msg-form" data-endpoint="{% unless site.previzualizare %}https://script.google.com/macros/s/AKfycbwdm3LxsCWcHTYMYdzexZmL9t0XN0oDnFT5_yKvecHqbkIUxl4nZh-QbQfD4B4JrcFjEw/exec{% endunless %}" novalidate hidden>
+    <label for="mesaj"><span lang="ro">Mesajul dvs.</span><span lang="ru">Ваше сообщение</span></label>
+    <textarea id="mesaj" name="mesaj" rows="8" maxlength="2000" required aria-describedby="mesaj-hint mesaj-count"></textarea>
+    <div class="msg-under">
+      <p class="hint" id="mesaj-hint"><span lang="ro">Nu scrieți nume, telefoane sau alte date personale.</span><span lang="ru">Не пишите имена, телефоны и другие персональные данные.</span></p>
+      <p class="hint count" id="mesaj-count">0 / 2000</p>
+    </div>
+    <!-- capcană pentru roboți: un om nu vede și nu completează acest câmp -->
+    <div class="trap" aria-hidden="true">
+      <label for="website">Website</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit" id="msg-send"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-message-circle"/></svg><span lang="ro">Trimiteți mesajul</span><span lang="ru">Отправить сообщение</span></button>
+    </div>
+    <div id="msg-status" role="status" aria-live="polite"></div>
+  </form>
+
+  <div class="panel sent" id="msg-done" hidden tabindex="-1">
+    <p><strong lang="ro">Mulțumim! Mesajul a fost trimis.</strong><strong lang="ru">Спасибо! Сообщение отправлено.</strong></p>
+    <button class="btn ghost" type="button" id="msg-again"><span lang="ro">Scrieți alt mesaj</span><span lang="ru">Написать ещё</span></button>
+  </div>
+
+  <div class="panel" id="msg-off">
+    <p lang="ro">Formularul nu funcționează în acest moment. Scrieți-ne la <a href="mailto:apc.deleanu3@gmail.com?subject=Sugestie">apc.deleanu3@gmail.com</a>.</p>
+    <p lang="ru">Форма сейчас не работает. Напишите нам на <a href="mailto:apc.deleanu3@gmail.com?subject=Sugestie">apc.deleanu3@gmail.com</a>.</p>
+  </div>
+
+  <div class="msg-info">
+  <p class="hint" lang="ro">Mesajele le citesc membrii Consiliului. Se păstrează în Google Drive al asociației și se șterg automat după 12 luni. Pentru un răspuns scrieți la <a href="mailto:apc.deleanu3@gmail.com">apc.deleanu3@gmail.com</a>; pentru avarii sunați la numerele din <a href="{{ site.baseurl }}/#avarii">„Avarii și urgențe”</a>.</p>
+  <p class="hint" lang="ru">Сообщения читают члены Совета. Они хранятся на Google Диске ассоциации и автоматически удаляются через 12 месяцев. Если нужен ответ, напишите на <a href="mailto:apc.deleanu3@gmail.com">apc.deleanu3@gmail.com</a>; при авариях звоните по номерам из раздела <a href="{{ site.baseurl }}/#avarii">«Аварии и экстренные службы»</a>.</p>
+  </div>
+  </main>
