@@ -789,3 +789,10 @@ html.head-mic .site-head { top: calc(-1 * var(--head-fold, 0px)); box-shadow: 0 
 .anunt-exp { padding: .6rem .9rem; border-radius: var(--radius); background: var(--pin-tint); border: 1px solid var(--pin); }
 .anunt h3 a { color: var(--ink); text-decoration: none; }
 .anunt h3 a:hover { color: var(--green-dark); text-decoration: underline; }
+
+/* contact page */
+.contact-grid { display: grid; gap: 1rem; margin: 1.25rem 0 .5rem; }
+@media (min-width: 760px) { .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.contact-card { margin: 0; }
+.contact-card h2 { font-size: 1.3rem; margin: 0 0 .5rem; }
+.contact-card p { margin: .4rem 0; }

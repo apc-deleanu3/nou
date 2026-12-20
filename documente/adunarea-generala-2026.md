@@ -1,25 +1,25 @@
 ---
-title: "Adunarea Generală 2026 — ordinea de zi"
-title_ru: "Общее собрание 2026 — повестка дня"
-description: "Ordinea de zi a Adunării Generale 2026 a A.P.C. A0120-0351, cum se votează și unde se predă buletinul (termen: 5 octombrie 2026, ora 20:00)."
+title: "Adunarea Generală din 20 septembrie 2026 — ordinea de zi"
+title_ru: "Общее собрание 20 сентября 2026 — повестка дня"
+description: "Ordinea de zi a Adunării Generale din 20 septembrie 2026 a A.P.C. A0120-0351, cum se votează și unde se predă buletinul (termen: 5 octombrie 2026, ora 20:00)."
 meniu: adunari
 categorie: adunari
 ordine: 1
 data_adunarii: 2026-09-20
 stare: arhiva
-versiune: "convocarea din septembrie 2026 (termen de vot: 05.10.2026); nu a întrunit cvorumul"
-versiune_ru: "созыв в сентябре 2026 (срок голосования — 05.10.2026); кворум не собран"
+versiune: "Adunarea Generală din 20 septembrie 2026 (termen de vot: 05.10.2026); nu a întrunit cvorumul"
+versiune_ru: "Общее собрание 20 сентября 2026 (срок голосования — 05.10.2026); кворум не собран"
 actualizat: 2026-12-20
 icon: i-checkbox
-rezumat: "Convocarea din septembrie 2026, care nu a întrunit cvorumul"
-rezumat_ru: "Созыв в сентябре 2026, на котором не был собран кворум"
+rezumat: "Adunarea Generală din 20 septembrie 2026, care nu a întrunit cvorumul"
+rezumat_ru: "Общее собрание 20 сентября 2026, на котором не был собран кворум"
 acasa: false
 ordine_acasa: 9
 ---
 
 <div class="facts" data-from="2026-10-05T20:00:00+03:00">
-<p lang="ro"><strong>Termenul de vot din această convocare a fost 5 octombrie 2026, ora 20:00.</strong> Această adunare nu a întrunit cvorumul. Adunarea din 29 octombrie 2026 a fost o adunare nouă, organizată separat: vezi <a href="rezultate-adunare-2026-10-29.html">rezultatele ei</a>.</p>
-<p lang="ru"><strong>Срок голосования по этому созыву — 5 октября 2026, 20:00.</strong> Это собрание не собрало кворум. Собрание 29 октября 2026 года было новым, отдельно организованным собранием: см. <a href="rezultate-adunare-2026-10-29.html">его итоги</a>.</p>
+<p lang="ro"><strong>Termenul de vot din această convocare a fost 5 octombrie 2026, ora 20:00.</strong> Această adunare nu a întrunit cvorumul.</p>
+<p lang="ru"><strong>Срок голосования по этому созыву — 5 октября 2026, 20:00.</strong> Это собрание не собрало кворум.</p>
 </div>
 
 <div class="summary" lang="ru" markdown="1">
