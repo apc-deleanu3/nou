@@ -25,8 +25,8 @@ actualizat: 2026-12-19
       <p class="ag-top"><span class="ag-tag"><span lang="ro">Adunarea Generală</span><span lang="ru">Общее собрание</span></span><span class="ag-when"><span lang="ro">{{ ag.acasa.eticheta.ro }}</span><span lang="ru">{{ ag.acasa.eticheta.ru }}</span></span></p>
       <h2 id="ag-h"><span lang="ro">{{ ag.acasa.titlu.ro }}</span><span lang="ru">{{ ag.acasa.titlu.ru }}</span></h2>
 {%- if ag.acasa.voturi %}{% assign pct = ag.acasa.voturi | times: 100 | divided_by: ag.acasa.din %}
-      <p class="ag-votes"><span lang="ro">Au votat proprietarii a {{ ag.acasa.voturi }} din {{ ag.acasa.din }} de apartamente.</span><span lang="ru">Проголосовали собственники {{ ag.acasa.voturi }} из {{ ag.acasa.din }} квартир.</span></p>
-      <div class="ag-meter" aria-hidden="true"><span style="width:{{ pct }}%"></span></div>
+      <p class="ag-votes"><span lang="ro">Au votat proprietarii a {{ ag.acasa.voturi }} din {{ ag.acasa.din }} de apartamente{% if ag.acasa.prag %}; cvorumul era de {{ ag.acasa.prag }}{% endif %}.</span><span lang="ru">Проголосовали собственники {{ ag.acasa.voturi }} из {{ ag.acasa.din }} квартир{% if ag.acasa.prag %}; кворум — {{ ag.acasa.prag }}{% endif %}.</span></p>
+      <div class="ag-meter{% if ag.acasa.prag %} has-prag{% endif %}" aria-hidden="true"><span class="fill" style="width:{{ pct }}%"></span>{% if ag.acasa.prag %}{% assign ppct = ag.acasa.prag | times: 100 | divided_by: ag.acasa.din %}<span class="prag" style="left:{{ ppct }}%"><span class="prag-l"><span lang="ro">cvorum {{ ag.acasa.prag }}</span><span lang="ru">кворум {{ ag.acasa.prag }}</span></span></span>{% endif %}</div>
 {%- endif %}
       <ol class="ag-steps">
 {%- for p in ag.acasa.pasi %}

@@ -716,7 +716,7 @@ html.head-mic .site-head { top: calc(-1 * var(--head-fold, 0px)); box-shadow: 0 
 .ag-card h2 { font-family: var(--serif); font-size: clamp(1.4rem, 4vw, 1.75rem); line-height: 1.2; margin: .7rem 0 .3rem; color: #fff; }
 .ag-votes { margin: 0; opacity: .95; }
 .ag-meter { position: relative; height: .55rem; border-radius: 999px; background: rgba(255, 255, 255, .22); margin: .55rem 0 1rem; overflow: hidden; }
-.ag-meter span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: #fff; }
+.ag-meter .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: #fff; }
 .ag-steps { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: .55rem; }
 .ag-steps li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: .55rem; align-items: start; line-height: 1.35; }
 .ag-steps li::before { content: ""; width: .8rem; height: .8rem; margin-top: .25rem; border-radius: 50%; background: #fff; border: 2px solid #fff; }
@@ -796,3 +796,10 @@ html.head-mic .site-head { top: calc(-1 * var(--head-fold, 0px)); box-shadow: 0 
 .contact-card { margin: 0; }
 .contact-card h2 { font-size: 1.3rem; margin: 0 0 .5rem; }
 .contact-card p { margin: .4rem 0; }
+
+/* the turnout bar on the home page: a mark at the quorum, so it is clear the vote went past it */
+.ag-meter.has-prag { overflow: visible; margin-bottom: 2.1rem; }
+.ag-meter .prag { position: absolute; top: -.35rem; bottom: -.35rem; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #f2c94c; box-shadow: 0 0 0 1.5px #1f5a40; }
+.ag-meter .prag-l { position: absolute; top: calc(100% + .2rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .8rem; font-weight: 700; color: #f2c94c; }
+.ag-steps { grid-auto-flow: row; }
+@media (min-width: 900px) { .ag-steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
