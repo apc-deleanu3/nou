@@ -1,7 +1,7 @@
 ---
 titlu: "Rezultatele Adunării Generale din 29 octombrie 2026"
 titlu_ru: "Итоги Общего собрания 29 октября 2026"
-date: 2026-11-30
+date: 2026-11-28
 expira: "2027-05-30T00:00:00+03:00"
 ---
 <div lang="ro" markdown="1">
