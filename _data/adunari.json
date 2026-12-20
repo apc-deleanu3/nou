@@ -47,8 +47,8 @@
     "stare": "incheiata",
     "data": "2026-09-20",
     "titlu": { "ro": "Convocarea din septembrie 2026", "ru": "Созыв в сентябре 2026" },
-    "rezumat": { "ro": "Adunarea din 20.09.2026 și cea repetată din 23.09.2026 nu au întrunit cvorumul; votul prin buletine s-a încheiat la 05.10.2026. Adunarea a fost convocată din nou la 29.10.2026.",
-                 "ru": "Собрание 20.09.2026 и повторное собрание 23.09.2026 не собрали кворум; голосование бюллетенями завершилось 05.10.2026. Собрание было созвано повторно на 29.10.2026." },
+    "rezumat": { "ro": "Adunarea din 20.09.2026 și cea repetată din 23.09.2026, cu vot prin buletine până la 05.10.2026, nu au întrunit cvorumul. Adunarea din 29.10.2026 a fost o adunare nouă, organizată separat.",
+                 "ru": "Собрание 20.09.2026 и повторное собрание 23.09.2026, с голосованием бюллетенями до 05.10.2026, не собрали кворум. Собрание 29.10.2026 — новое, отдельно организованное собрание." },
     "legaturi": [
       { "url": "/documente/adunarea-generala-2026.html", "ro": "Ordinea de zi și regulile de atunci", "ru": "Повестка и правила того созыва" }
     ]

@@ -7,19 +7,19 @@ categorie: adunari
 ordine: 1
 data_adunarii: 2026-09-20
 stare: arhiva
-versiune: "convocarea din septembrie 2026 (termen de vot: 05.10.2026); adunarea a fost convocată din nou la 29.10.2026"
-versiune_ru: "созыв в сентябре 2026 (срок голосования — 05.10.2026); собрание созвано повторно 29.10.2026"
-actualizat: 2026-11-30
+versiune: "convocarea din septembrie 2026 (termen de vot: 05.10.2026); nu a întrunit cvorumul"
+versiune_ru: "созыв в сентябре 2026 (срок голосования — 05.10.2026); кворум не собран"
+actualizat: 2026-12-20
 icon: i-checkbox
-rezumat: "Convocarea din septembrie; adunarea a fost convocată din nou la 29 octombrie"
-rezumat_ru: "Созыв в сентябре; собрание было созвано повторно 29 октября"
+rezumat: "Convocarea din septembrie 2026, care nu a întrunit cvorumul"
+rezumat_ru: "Созыв в сентябре 2026, на котором не был собран кворум"
 acasa: false
 ordine_acasa: 9
 ---
 
 <div class="facts" data-from="2026-10-05T20:00:00+03:00">
-<p lang="ro"><strong>Termenul de vot din această convocare a fost 5 octombrie 2026, ora 20:00.</strong> Adunarea Generală a fost convocată din nou pentru 29 octombrie 2026: vezi <a href="rezultate-adunare-2026-10-29.html">rezultatele votului</a>.</p>
-<p lang="ru"><strong>Срок голосования по этому созыву — 5 октября 2026, 20:00.</strong> Общее собрание было созвано повторно на 29 октября 2026: см. <a href="rezultate-adunare-2026-10-29.html">итоги голосования</a>.</p>
+<p lang="ro"><strong>Termenul de vot din această convocare a fost 5 octombrie 2026, ora 20:00.</strong> Această adunare nu a întrunit cvorumul. Adunarea din 29 octombrie 2026 a fost o adunare nouă, organizată separat: vezi <a href="rezultate-adunare-2026-10-29.html">rezultatele ei</a>.</p>
+<p lang="ru"><strong>Срок голосования по этому созыву — 5 октября 2026, 20:00.</strong> Это собрание не собрало кворум. Собрание 29 октября 2026 года было новым, отдельно организованным собранием: см. <a href="rezultate-adunare-2026-10-29.html">его итоги</a>.</p>
 </div>
 
 <div class="summary" lang="ru" markdown="1">
