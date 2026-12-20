@@ -102,7 +102,7 @@
     works = d.lucrari || []; if (!works.length) return;
     each(document.querySelectorAll('.rep-n'), function (el) { el.textContent = works.length; });
     drawWorks(); APC.onLang(drawWorks);
-    $('rep-none').hidden = true; $('rep-some').hidden = false;
+    $('rep-none').hidden = true; $('rep-some').hidden = false; $('reparatii').hidden = false;
   }).catch(function () {});
 
   // texts built in JS follow the language switch
