@@ -821,7 +821,7 @@ html.head-mic .site-head { top: calc(-1 * var(--head-fold, 0px)); box-shadow: 0 
 .ap-link .ap-saved { font-weight: 400; color: var(--muted); }
 .ap-link .sub { display: block; color: var(--muted); font-size: .95rem; margin-top: .1rem; }
 .ap-link .go { color: var(--green-dark); }
-/* menu items with a short label ("Al meu"): the long one where the menu has its own line, the short one in the single header row */
+/* menu items with a short label ("Eu"): the long one where the menu has its own line, the short one in the single header row */
 .menu .lbl-scurt { display: none; }
 @media (min-width: 1100px) { .site-head .menu .lbl-lung { display: none; } .site-head .menu .lbl-scurt { display: inline; } }
 /* the single header row has no room for 7 icons: text only there (icons stay in the second-row menu and the bottom bar) */

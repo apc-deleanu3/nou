@@ -1,7 +1,7 @@
 [
   { "id": "acasa", "url": "/", "icon": "i-home", "ro": "Acasă", "ru": "Главная" },
   { "id": "adunari", "url": "/adunari.html", "icon": "i-checkbox", "ro": "Adunări", "ru": "Собрания" },
-  { "id": "apartament", "url": "/apartament.html", "icon": "i-door", "ro": "Apartamentul meu", "ru": "Моя квартира", "scurt": { "ro": "Al meu", "ru": "Моя кв." } },
+  { "id": "apartament", "url": "/apartament.html", "icon": "i-door", "ro": "Apartamentul meu", "ru": "Моя квартира", "scurt": { "ro": "Eu", "ru": "Я" } },
   { "id": "bani", "url": "/bani.html", "icon": "i-coin", "ro": "Bani", "ru": "Деньги", "jos": false },
   { "id": "documente", "url": "/documente.html", "icon": "i-file-text", "ro": "Documente", "ru": "Документы" },
   { "id": "avarii", "url": "/#avarii", "icon": "i-phone-call", "ro": "Avarii", "ru": "Аварии" },
