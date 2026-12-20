@@ -27,7 +27,7 @@ Site-ul public al asociației de proprietari **A.P.C. A0120-0351** (str. Liviu D
 | `data/reparatii.json` | Lista oficială a lucrărilor aprobate de Adunarea Generală (goală până la aprobare). |
 | `documente/` | Versiuni publice, fără date personale: Statut, Regulament, Buget 2026, ordinea de zi și rezultatele adunărilor — fiecare cu rezumat în rusă. Un document nou apare singur în bibliotecă dacă are în front matter `categorie`, `ordine`, `stare`, `rezumat` și `rezumat_ru`. |
 | `assets/` | `style.css`, `site.js` (limba, textul mare, butonul „Sus”, tipărirea, tabelele late, alegerea 24 / 24a, textele care expiră singure), `icons.svg` (iconițe Tabler Icons, licență MIT), `ag-2026-10-29-ro.ics` și `ag-2026-10-29-ru.ics` (Adunarea Generală din 29 octombrie 2026, pentru calendarul telefonului). |
-| `_layouts/baza.html` | Scheletul comun al paginilor: antetul (`_includes/cap.html`: titlu, previzualizarea pentru Viber/Telegram cu `assets/og.png`, limba, politica de securitate), meniul (`_includes/meniu.html`, elementele în `_data/meniu.json`), contactul de jos și legătura spre avarii (`_includes/subsol.html`). Paginile îl aleg în front matter cu `layout: baza`; pagina blocului nu arată meniul (`fara_meniu: true`), fiindcă butoanele ei sunt meniul. Scriptul fiecărei pagini este în `assets/` și se numește în `scripts: [...]`. |
+| `_layouts/baza.html` | Scheletul comun al paginilor: antetul (`_includes/cap.html`: titlu, previzualizarea pentru Viber/Telegram cu `assets/og.png`, limba, politica de securitate), meniul (`_includes/meniu.html`, elementele în `_data/meniu.json`), contactul de jos și legătura spre avarii (`_includes/subsol.html`). Paginile îl aleg în front matter cu `layout: baza`; meniul apare pe toate paginile, și pe pagina blocului (`meniu: acasa`); o pagină îl poate ascunde cu `fara_meniu: true`. Scriptul fiecărei pagini este în `assets/` și se numește în `scripts: [...]`. |
 | `_layouts/doc.html` | Documentele: caseta „Stadiul documentului” (`_includes/stare.html`), din front matter-ul documentului (`stare`, `aprobat`, `sursa`, `in_vigoare`, `versiune`, fiecare cu varianta `_ru`; stările sunt în `_data/stari.json`). |
 
 ## Actualizări
@@ -60,7 +60,7 @@ Site-ul public al asociației de proprietari **A.P.C. A0120-0351** (str. Liviu D
 
 Nu adăugați nume, telefoane, numere de apartament legate de persoane sau datorii individuale, date bancare (IBAN), IDNO sau numere cadastrale.
 
-Fonturile sunt cele instalate pe dispozitivul cititorului (fără Google Fonts), ca adresa IP a vizitatorilor să nu ajungă la terți. Nu adăugați scripturi, fonturi sau imagini încărcate de pe alte site-uri.
+Fonturile PT Sans și PT Serif (licență SIL OFL, `assets/fonturi/OFL.txt`) sunt găzduite chiar pe site, în `assets/fonturi/` (fără Google Fonts), ca adresa IP a vizitatorilor să nu ajungă la terți. Nu adăugați scripturi, fonturi sau imagini încărcate de pe alte site-uri.
 
 **Singura excepție** (6 octombrie 2026): formularul din `sugestii.html` trimite mesajul la `script.google.com` numai când vizitatorul apasă „Trimiteți mesajul” (răspunsul vine prin `script.googleusercontent.com`, tot de la Google). Pagina nu încarcă nimic de la Google; nicio altă pagină nu face cereri către alte site-uri.
 

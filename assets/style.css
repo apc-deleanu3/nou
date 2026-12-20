@@ -1,5 +1,17 @@
 /* APC Deleanu 3 — shared styles. Sizes are in rem so the reader's own text-size
    setting is respected; html[data-text="mare"] (the A+ button) enlarges everything. */
+/* Fonturile PT Sans și PT Serif (ParaType, licență SIL OFL 1.1, assets/fonturi/OFL.txt) sunt găzduite pe site:
+   nicio cerere nu pleacă spre alt server. Browserul descarcă doar subsetul de care are nevoie pagina
+   (latin, latin-ext pentru ș ț ă î â, chirilic). */
+@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonturi/pt-sans-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonturi/pt-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonturi/pt-sans-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/pt-sans-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/pt-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/pt-sans-cyrillic-700-normal.woff2) format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "PT Serif"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/pt-serif-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "PT Serif"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/pt-serif-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "PT Serif"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/pt-serif-cyrillic-700-normal.woff2) format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
 :root {
   --paper: #f5f7f6;
   --card: #ffffff;
@@ -19,8 +31,7 @@
   --bar-muted: #8a949e;
   --radius: 8px;
   --radius-lg: 12px;
-  /* fonts already installed on the reader's device (no web fonts: no request leaves the site);
-     all of them have ș, ț with comma below and Cyrillic */
+  /* PT Sans / PT Serif are served from assets/fonturi (see @font-face above); the rest are fallbacks */
   --serif: "PT Serif", "Noto Serif", Georgia, "Times New Roman", serif;
   --sans: "PT Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
   color-scheme: light;
@@ -537,3 +548,79 @@ div.ph, p.ph, section.ph, li.ph { display: block; padding: .6rem .8rem; margin: 
 .anunt{border-left:4px solid var(--green);padding:.25rem 0 .25rem 1rem;margin:0 0 1.25rem}
 .anunt h3{margin:.1rem 0 .4rem}
 .anunt-d{margin:0;font-size:.9em;color:var(--muted)}
+
+/* ------------------------------------------------------------------------------------------------
+   Varianta A „Îngrijit” (20.12.2026): bară albă cu meniul pe toate paginile, banda de stare a adunării,
+   plăci cu o a doua linie, pagină mai lată pe calculator, subsol închis la culoare.
+   ------------------------------------------------------------------------------------------------ */
+.wrap { max-width: 1120px; }
+.site-head { background: var(--card); border-bottom: 1px solid var(--line); margin-bottom: 1.25rem; }
+.site-head .topbar { padding-top: .45rem; padding-bottom: .45rem; }
+.brand { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.15rem; }
+.brand-ic { width: 1.6rem; height: 1.6rem; color: var(--green); }
+.tbtn, .lang { border-radius: 999px; }
+/* menu: one row of tabs; on a phone it scrolls sideways instead of wrapping into a pile of buttons */
+.site-head .menu ul { display: flex; flex-wrap: nowrap; gap: .15rem; margin: 0 -.5rem; padding: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.site-head .menu ul::-webkit-scrollbar { display: none; }
+.site-head .menu li { flex: none; }
+.site-head .menu a { min-height: 3rem; padding: 0 .65rem; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--ink); font-size: 1rem; white-space: nowrap; }
+.site-head .menu a:hover { background: none; border-bottom-color: var(--line-strong); }
+.site-head .menu a[aria-current="page"] { background: none; color: var(--green-dark); border-bottom-color: var(--green); }
+.site-head .menu a[aria-current="page"] .ic { color: var(--green-dark); }
+@media (max-width: 520px) {
+  .site-head .menu ul { display: flex; margin: 0 -.35rem; }
+  .site-head .menu a { padding: 0 .4rem; font-size: .97rem; }
+}
+@media (max-width: 760px) { .site-head .menu a .ic { display: none; } }
+
+/* the assembly notice, once the vote is over: one short status strip at the top of the home page */
+.notice.is-over { display: grid; grid-template-columns: minmax(0, 1fr); gap: .15rem 1.5rem; align-items: center; background: var(--green-tint); border: 1px solid var(--green); border-radius: var(--radius-lg); padding: .7rem 1rem; margin: 0 0 1.25rem; }
+.notice.is-over h2 { font-family: var(--sans); font-size: 1.05rem; margin: 0; }
+.notice.is-over h2::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .5rem; border-radius: 50%; background: var(--green); vertical-align: .1em; }
+.notice.is-over > p.after { margin: 0; }
+.notice.is-over .notice-links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.notice.is-over .notice-links a { min-height: 2.5rem; }
+@media (min-width: 900px) {
+  .notice.is-over { grid-template-columns: minmax(0, 1fr) auto; }
+  .notice.is-over h2, .notice.is-over > p.after:not(.notice-links) { grid-column: 1; }
+  .notice.is-over .notice-links { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* hero */
+.hero { padding-top: 0; }
+.hero h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); margin-top: 0; }
+@media (min-width: 521px) { .hero .facade, .hero .scari { max-width: 760px; } }
+/* wide screen: the title on the left, the drawing of the building on the right */
+@media (min-width: 1000px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; align-items: end; }
+  .hero h1, .hero .addr { grid-column: 1; }
+  .hero h1 { grid-row: 1; align-self: end; }
+  .hero .addr { grid-row: 2; align-self: start; }
+  .hero .facade { grid-column: 2; grid-row: 1 / span 2; }
+  .hero .scari { grid-column: 2; grid-row: 3; }
+}
+
+/* task tiles: icon, label and one short line under it */
+.tiles ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+@media (min-width: 760px) { .tiles ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; } }
+.tile { align-items: flex-start; justify-content: flex-start; text-align: left; gap: .25rem; min-height: 6.5rem; padding: .9rem 1rem; hyphens: manual; overflow-wrap: break-word; }
+.tile .ic { width: 1.6rem; height: 1.6rem; margin-bottom: .2rem; }
+.tile .tsub { display: block; font-weight: 400; font-size: .95rem; color: var(--muted); line-height: 1.3; }
+.tile:hover .tsub { color: var(--ink); }
+
+/* sections: a little more air between them, headings in the serif */
+section h2 { font-size: clamp(1.35rem, 3.5vw, 1.7rem); }
+.card { border-radius: 14px; }
+.field input { border-radius: 10px; }
+
+/* footer: a dark band across the whole width */
+.foot-band { background: #1d2733; color: #e8edf1; margin-top: 2rem; }
+.foot-band .site-foot { border-top: 0; padding-top: 2rem; color: #e8edf1; }
+.foot-band .site-foot h2 { color: #fff; }
+.foot-band a { color: #9fd8bd; }
+.foot-band a:hover { color: #c7ecda; }
+.foot-band .hint, .foot-band .site-foot .addr, .foot-band .site-foot .foot-links { color: #c3ccd5; }
+.foot-band .btn.ghost { background: transparent; color: #9fd8bd; border-color: #9fd8bd; }
+.foot-band .btn.ghost:hover { background: rgba(159, 216, 189, .12); }
+.foot-band :focus-visible { outline-color: #fff; }
+@media print { .foot-band { background: none; color: #000; } .site-head .menu { display: none; } }
