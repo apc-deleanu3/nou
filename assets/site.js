@@ -65,15 +65,23 @@
   if (dark && dark.addEventListener) dark.addEventListener('change', showTheme);
   showTheme();
 
-  // the header stays at the top: scrolling down folds it to the menu row (on a phone it slides away and
-  // the bar at the bottom stays); scrolling up unfolds it. The fold is done with "top", so nothing on the page moves.
-  var head = document.querySelector('.site-head'), headTop = document.querySelector('.head-top');
-  if (head && headTop) {
-    var measure = function () { d.style.setProperty('--head-top-h', headTop.offsetHeight + 'px'); };
+  // the header stays at the top. Wide screen: brand, menu and buttons on one row, which simply stays.
+  // Narrower screen: scrolling down folds away the row above the menu; on a phone the whole header slides
+  // away and the bar at the bottom stays. Scrolling up unfolds it. Done with "top", so nothing on the page moves.
+  var head = document.querySelector('.site-head'), hmenu = document.querySelector('.head-menu');
+  if (head) {
+    var measure = function () {
+      var fold = head.offsetHeight + 2;
+      if (hmenu && hmenu.offsetParent) {
+        var off = hmenu.getBoundingClientRect().top - head.getBoundingClientRect().top;
+        fold = off > 8 ? off : 0;
+      }
+      d.style.setProperty('--head-fold', fold + 'px');
+    };
     var lastH = window.pageYOffset, busyH = false;
     var fold = function () {
       var y = window.pageYOffset;
-      if (y < headTop.offsetHeight + 40 || head.contains(document.activeElement)) d.classList.remove('head-mic');
+      if (y < head.offsetHeight + 40 || head.contains(document.activeElement)) d.classList.remove('head-mic');
       else if (y > lastH + 8) d.classList.add('head-mic');
       else if (y < lastH - 8) d.classList.remove('head-mic');
       if (Math.abs(y - lastH) > 8) lastH = y;
