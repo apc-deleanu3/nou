@@ -138,20 +138,14 @@ section { padding: 2rem 0; border-top: 1px solid var(--line); }
 .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-height: 5.5rem; height: 100%; padding: .75rem .4rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); color: var(--ink); text-decoration: none; font-weight: 700; text-align: center; line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; }
 .tile .ic { width: 1.9rem; height: 1.9rem; color: var(--green); }
 .tile:hover { border-color: var(--green); background: var(--green-tint); }
-.tiles { margin-bottom: .8rem; }
+.tiles { margin-bottom: 1.5rem; }
 .hero h1 { font-size: clamp(1.75rem, 6vw, 3rem); }
-/* phone: the drawing of the building gives way to the tiles and the emergency numbers */
+/* phone: the drawing of the building gives way to the tiles */
 @media (max-width: 520px) {
   .hero { padding-bottom: .4rem; }
   .hero .addr { margin-bottom: .3rem; }
   .hero .facade, .hero .scari { display: none; }
 }
-/* emergency strip under the tiles; the full list is in #avarii */
-.sos { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 1.5rem; padding: 0; }
-.sos a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); color: var(--ink); font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; }
-.sos a .ic { color: var(--danger); }
-.sos a:hover { border-color: var(--green); }
-.sos .all a { border-color: transparent; background: none; padding: 0 .3rem; color: var(--green-dark); text-decoration: underline; text-underline-offset: .15em; }
 
 /* my apartment */
 .field label { display: block; font-weight: 700; margin-bottom: .35rem; }
@@ -447,7 +441,6 @@ main p a, main li a, .doc-body a, .site-foot p a { padding-block: .2em; }
 .site-foot .foot-k { font-weight: 700; margin: .6rem 0 .2rem; }
 .site-foot p { margin: .35rem 0; }
 .site-foot .btn { width: auto; }
-.site-foot .foot-calls a { display: inline-flex; min-width: 3.2rem; font-weight: 700; font-size: 1.2rem; }
 .site-foot .addr, .site-foot .foot-links { color: var(--muted); }
 .site-foot .addr { margin-top: 1rem; }
 .site-foot a { min-height: 0; }
