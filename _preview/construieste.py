@@ -254,12 +254,14 @@ def apply_filter(ctx, val, name, args):
             return val
         fmt = str(a[0]) if a else "%Y-%m-%d"
         return d.strftime(fmt.replace("%-d", str(d.day)).replace("%-m", str(d.month)))
-    if name == "plus":
-        return (val or 0) + a[0]
-    if name == "minus":
-        return (val or 0) - a[0]
-    if name == "times":
-        return (val or 0) * a[0]
+    if name in ("plus", "minus", "times"):
+        # Liquid turns "08" into 8 before adding, as Jekyll does
+        def num(x):
+            if isinstance(x, str) and re.fullmatch(r"\s*-?\d+(\.\d+)?\s*", x):
+                return float(x) if "." in x else int(x)
+            return x or 0
+        x, y = num(val), num(a[0])
+        return x + y if name == "plus" else x - y if name == "minus" else x * y
     if name == "divided_by":
         return (val or 0) // a[0] if isinstance(a[0], int) and isinstance(val, int) and not isinstance(val, bool) else (val or 0) / a[0]
     if name == "round":
@@ -452,7 +454,9 @@ def liquid_render(nodes, ctx, site_src):
                 ctx.pop()
         elif k == "assign":
             name, expr = n[1].split("=", 1)
-            ctx[-1][name.strip()] = eval_output(ctx, expr)
+            # as in Liquid, an assign inside a for loop is still seen after the loop
+            target = next((sc for sc in reversed(ctx) if "forloop" not in sc), ctx[-1])
+            target[name.strip()] = eval_output(ctx, expr)
         elif k == "capture":
             ctx[-1][n[1].strip()] = liquid_render(n[2], ctx, site_src)
         elif k == "include":

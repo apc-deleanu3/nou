@@ -14,13 +14,26 @@
         "v": { "ro": "Unde și până când se predă se scrie în înștiințare.",
                "ru": "Где и до какого срока его сдать — указано в уведомлении." } }
     ],
-    "note_interne": []
+    "note_interne": [],
+    "acasa_pas": { "data": { "ro": "Început 2027", "ru": "Начало 2027" }, "ro": "adunarea anuală", "ru": "годовое собрание" }
   },
   {
     "id": "2026-10-29",
     "stare": "incheiata",
     "data": "2026-10-29",
     "titlu": { "ro": "Adunarea Generală din 29 octombrie 2026", "ru": "Общее собрание 29 октября 2026" },
+    "acasa": {
+      "_cum": "Caseta verde de sus de pe pagina principală: se arată prima adunare din listă care are acest câmp; pasul următor vine din adunarea în pregătire (acasa_pas).",
+      "eticheta": { "ro": "vot încheiat 18.11.2026", "ru": "голосование завершено 18.11.2026" },
+      "titlu": { "ro": "Bugetul și Regulamentul au fost adoptate", "ru": "Бюджет и Правила приняты" },
+      "voturi": 130, "din": 222,
+      "pasi": [
+        { "data": "29.10", "ro": "ședința", "ru": "заседание" },
+        { "data": "18.11", "ro": "votul încheiat", "ru": "голосование завершено" },
+        { "data": "28.11", "ro": "rezultatele publicate", "ru": "итоги опубликованы" }
+      ],
+      "buton": { "url": "/documente/rezultate-adunare-2026-10-29.html", "ro": "Rezultatele pe puncte", "ru": "Итоги по пунктам" }
+    },
     "rezumat": { "ro": "Formă mixtă: ședința din 29.10.2026, în fața scării 5, și vot prin corespondență până la 18.11.2026. Au votat proprietarii a 130 din 222 de apartamente. Adoptate: bugetul pentru 2026 și 2027, Regulamentul și celelalte hotărâri, în afară de revocarea unui membru al Consiliului; doi membri noi aleși în Consiliu. Proces-verbal nr. 02AB din 23.11.2026.",
                  "ru": "Смешанная форма: заседание 29.10.2026 перед подъездом 5 и голосование по переписке до 18.11.2026. Проголосовали собственники 130 из 222 квартир. Приняты бюджет на 2026 и 2027 годы, Правила и остальные решения, кроме отзыва члена Совета; в Совет избраны два новых члена. Протокол № 02AB от 23.11.2026." },
     "legaturi": [

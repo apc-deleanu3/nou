@@ -9,74 +9,54 @@ scripts: [acasa.js]
 actualizat: 2026-12-19
 ---
   <main id="main" tabindex="-1">
-  <div class="notice is-over" id="vot" role="region" aria-labelledby="vot-h" data-deadline="2026-10-29T18:00:00+02:00">
-    <span class="chip" id="countdown" hidden><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-clock"/></svg><span></span></span>
-    <h2 id="vot-h" class="before"><span lang="ro">Adunarea Generală a proprietarilor: joi, 29 octombrie, ora 18:00, în fața scării 5</span><span lang="ru">Общее собрание собственников: четверг, 29 октября, 18:00, перед подъездом 5</span></h2>
-    <h2 id="vot-h2" class="after"><span lang="ro">Adunarea Generală din 29 octombrie 2026: votul s-a încheiat</span><span lang="ru">Общее собрание 29 октября 2026: голосование завершено</span></h2>
-    <div class="before">
-      <h3 lang="ro">Ordinea de zi</h3>
-      <h3 lang="ru">Повестка дня</h3>
-      <ol lang="ro">
-        <li>Alegerea președintelui și a secretarului adunării.</li>
-        <li>Aprobarea bugetului APC pentru anul 2026 și menținerea aceluiași buget pentru anul 2027.</li>
-        <li>Modificarea componenței Consiliului APC.</li>
-        <li>Aprobarea Regulamentului intern al APC.</li>
-        <li>Examinarea posibilității de participare a APC la programul „Curtea Europeană”.</li>
-        <li>Examinarea și aprobarea amenajării locurilor de parcare din fața scărilor nr. 2–3.</li>
-        <li>Examinarea posibilităților de atragere a resurselor financiare nerambursabile pentru amenajarea teritoriului aferent blocului.</li>
-        <li>Diverse: întrebări, propuneri.</li>
-      </ol>
-      <ol lang="ru">
-        <li>Избрание председателя и секретаря собрания.</li>
-        <li>Утверждение бюджета АСК на 2026 год и сохранение того же бюджета на 2027 год.</li>
-        <li>Изменение состава Совета АСК.</li>
-        <li>Утверждение Внутреннего регламента АСК.</li>
-        <li>Рассмотрение возможности участия АСК в программе «Curtea Europeană».</li>
-        <li>Рассмотрение и утверждение обустройства парковочных мест перед подъездами № 2–3.</li>
-        <li>Рассмотрение возможностей привлечения безвозмездного финансирования для благоустройства территории дома.</li>
-        <li>Разное: вопросы, предложения.</li>
-      </ol>
-      <p lang="ro">Nu puteți veni? Materialele sunt pe panoul informativ de la etajul 1 al fiecărei scări și în comunitatea Viber a asociației.</p>
-      <p lang="ru">Не можете прийти? Материалы — на информационном стенде на 1-м этаже каждого подъезда и в Viber-сообществе ассоциации.</p>
-    </div>
-    <p class="after" lang="ro">Au fost adoptate bugetul pentru 2026 și 2027 și Regulamentul.</p>
-    <p class="after" lang="ru">Приняты бюджет на 2026 и 2027 годы и Правила.</p>
-    <div class="actions before">
-      <a class="btn" id="cal" href="{{ site.baseurl }}/assets/ag-2026-10-29-ro.ics"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-calendar-plus"/></svg><span lang="ro">Adăugați în calendar</span><span lang="ru">Добавить в календарь</span></a>
-      <a class="btn ghost" href="#viber"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-message-circle"/></svg><span lang="ro">Canalele Viber</span><span lang="ru">Каналы Viber</span></a>
-      <a id="cal-alt" href="#" target="_blank" rel="noopener"><span lang="ro">sau în Google Calendar</span><span lang="ru">или в Google Календарь</span></a>
-    </div>
-    <p class="after notice-links"><a href="documente/rezultate-adunare-2026-10-29.html"><span lang="ro">Rezultatele votului</span><span lang="ru">Итоги голосования</span></a> <a href="adunari.html"><span lang="ro">Următoarea adunare și cum se votează</span><span lang="ru">Ближайшее собрание и как голосовать</span></a></p>
-  </div>
-  <div class="hero">
-    <h1 lang="ro">Blocul nostru, într&#8209;un singur loc</h1>
-    <h1 lang="ru">Наш дом — всё в одном месте</h1>
+  <div class="azi-h">
     <p class="addr" lang="ro">Str. Liviu Deleanu 3, Chișinău · 222&nbsp;de&nbsp;apartamente · 6&nbsp;scări</p>
     <p class="addr" lang="ru">ул. Ливиу Деляну 3, Кишинёв · 222&nbsp;квартиры · 6&nbsp;подъездов</p>
-    <svg class="facade" viewBox="0 0 880 244" role="img" aria-label="Fațada blocului cu cele 6 scări"><g id="facade"></g></svg>
-    <ol class="scari" aria-hidden="true">
-      <li><span class="w" lang="ro">Scara </span><span class="w" lang="ru">Подъезд </span>1</li>
-      <li><span class="w" lang="ro">Scara </span><span class="w" lang="ru">Подъезд </span>2</li>
-      <li><span class="w" lang="ro">Scara </span><span class="w" lang="ru">Подъезд </span>3</li>
-      <li><span class="w" lang="ro">Scara </span><span class="w" lang="ru">Подъезд </span>4</li>
-      <li><span class="w" lang="ro">Scara </span><span class="w" lang="ru">Подъезд </span>5</li>
-      <li><span class="w" lang="ro">Scara </span><span class="w" lang="ru">Подъезд </span>6</li>
-    </ol>
+    <h1 lang="ro">Ce e nou în bloc</h1>
+    <h1 lang="ru">Что нового в доме</h1>
   </div>
 
-  <nav class="tiles" aria-labelledby="tiles-h">
-    <h2 id="tiles-h"><span lang="ro">Ce doriți să faceți?</span><span lang="ru">Что вы хотите сделать?</span></h2>
-    <ul>
-      <li><a class="tile" href="adunari.html"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-checkbox"/></svg><span lang="ro">Adunarea Generală</span><span lang="ru">Общее собрание</span><span class="tsub"><span lang="ro">Următoarea: la începutul anului 2027</span><span lang="ru">Следующее: в начале 2027 года</span></span></a></li>
-      <li><a class="tile" href="#cotizatie"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-coin"/></svg><span lang="ro">Cât plătesc</span><span lang="ru">Сколько платить</span><span class="tsub"><span lang="ro">3,70 lei/m² pe lună</span><span lang="ru">3,70 лей/м² в месяц</span></span></a></li>
-      <li><a class="tile" href="#viber"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-message-circle"/></svg><span>Viber</span><span class="tsub"><span lang="ro">Anunțuri și comunitate</span><span lang="ru">Объявления и сообщество</span></span></a></li>
-      <li><a class="tile" href="#reparatii"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-tool"/></svg><span lang="ro">Reparații</span><span lang="ru">Ремонты</span><span class="tsub"><span lang="ro">Lucrări și cost pe apartament</span><span lang="ru">Работы и цена для квартиры</span></span></a></li>
-      <li><a class="tile" href="#documente"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-file-text"/></svg><span lang="ro">Documente</span><span lang="ru">Документы</span><span class="tsub"><span lang="ro">Statut, Regulament, buget</span><span lang="ru">Устав, Правила, бюджет</span></span></a></li>
-      <li><a class="tile" href="#avarii"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-phone-call"/></svg><span lang="ro">Avarii</span><span lang="ru">Аварии</span><span class="tsub"><span lang="ro">Numere non-stop</span><span lang="ru">Круглосуточные номера</span></span></a></li>
-    </ul>
-  </nav>
-
-
+{%- comment -%} Caseta adunării se scrie singură din _data/adunari.json (câmpul „acasa”); anunțurile din _anunturi; cifrele din _data/bani.json. {%- endcomment -%}
+{%- assign ag = false %}{% assign urm = false %}{% assign toate = site.data.adunari | reverse %}
+{%- for a in toate %}{% if a.acasa %}{% assign ag = a %}{% endif %}{% if a.acasa_pas %}{% assign urm = a %}{% endif %}{% endfor %}
+  <div class="azi">
+{%- if ag %}
+    <section class="ag-card" id="adunare" aria-labelledby="ag-h">
+      <p class="ag-top"><span class="ag-tag"><span lang="ro">Adunarea Generală</span><span lang="ru">Общее собрание</span></span><span class="ag-when"><span lang="ro">{{ ag.acasa.eticheta.ro }}</span><span lang="ru">{{ ag.acasa.eticheta.ru }}</span></span></p>
+      <h2 id="ag-h"><span lang="ro">{{ ag.acasa.titlu.ro }}</span><span lang="ru">{{ ag.acasa.titlu.ru }}</span></h2>
+{%- if ag.acasa.voturi %}{% assign pct = ag.acasa.voturi | times: 100 | divided_by: ag.acasa.din %}
+      <p class="ag-votes"><span lang="ro">Au votat proprietarii a {{ ag.acasa.voturi }} din {{ ag.acasa.din }} de apartamente.</span><span lang="ru">Проголосовали собственники {{ ag.acasa.voturi }} из {{ ag.acasa.din }} квартир.</span></p>
+      <div class="ag-meter" aria-hidden="true"><span style="width:{{ pct }}%"></span></div>
+{%- endif %}
+      <ol class="ag-steps">
+{%- for p in ag.acasa.pasi %}
+        <li><span><b>{{ p.data }}</b> <span lang="ro">{{ p.ro }}</span><span lang="ru">{{ p.ru }}</span></span></li>
+{%- endfor %}{% if urm %}
+        <li class="next"><span><b><span lang="ro">{{ urm.acasa_pas.data.ro }}</span><span lang="ru">{{ urm.acasa_pas.data.ru }}</span></b> <span lang="ro">{{ urm.acasa_pas.ro }}</span><span lang="ru">{{ urm.acasa_pas.ru }}</span></span></li>
+{%- endif %}
+      </ol>
+      <p class="ag-actions"><a class="btn" href="{{ ag.acasa.buton.url | relative_url }}"><span lang="ro">{{ ag.acasa.buton.ro }}</span><span lang="ru">{{ ag.acasa.buton.ru }}</span></a> <a href="{{ site.baseurl }}/adunari.html"><span lang="ro">Următoarea adunare și cum se votează</span><span lang="ru">Ближайшее собрание и как голосовать</span></a></p>
+    </section>
+{%- endif %}
+    <div class="azi-side">
+      <section id="anunturi" aria-labelledby="an-h">
+        <h2 id="an-h"><span><span lang="ro">Anunțuri</span><span lang="ru">Объявления</span></span><a href="{{ site.baseurl }}/anunturi.html"><span lang="ro">Toate</span><span lang="ru">Все</span></a></h2>
+        <ul class="azi-news">
+{%- assign luni_ro = "ian.,feb.,mar.,apr.,mai,iun.,iul.,aug.,sept.,oct.,nov.,dec." | split: "," %}{% assign luni_ru = "янв.,февр.,марта,апр.,мая,июня,июля,авг.,сент.,окт.,нояб.,дек." | split: "," %}
+{%- assign lista = site.anunturi | sort: "date" | reverse %}{% for a in lista limit:3 %}{% assign zi = a.date | date: "%d" | plus: 0 %}{% assign luna = a.date | date: "%m" | plus: 0 | minus: 1 %}
+          <li{% if a.expira %} data-until="{{ a.expira }}"{% endif %}><a href="{{ site.baseurl }}/anunturi.html#a-{{ a.date | date: '%Y-%m-%d' }}"><span class="zi">{{ zi }}<small><span lang="ro">{{ luni_ro[luna] }}</span><span lang="ru">{{ luni_ru[luna] }}</span></small></span><span><span lang="ro">{{ a.titlu }}</span><span lang="ru">{{ a.titlu_ru }}</span></span></a></li>
+{%- endfor %}
+        </ul>
+      </section>
+{%- assign b = site.data.bani %}{% assign cot = b.tarif_asociatie | plus: b.tarif_imgfl %}{% assign fond = b.componente | where: "id", "fond" | first %}
+      <ul class="azi-facts">
+        <li><a href="#cotizatie"><span class="k"><span lang="ro">Cotizația pe lună</span><span lang="ru">Взнос в месяц</span></span><span class="v">{% include suma.html n=cot %}&nbsp;<span lang="ro">lei/m²</span><span lang="ru">лей/м²</span></span></a></li>
+        <li><a href="{{ site.baseurl }}/fond.html"><span class="k"><span lang="ro">Fondul de reparații</span><span lang="ru">Фонд ремонта</span></span><span class="v">{% include suma.html n=fond.lei_m2 %}&nbsp;<span lang="ro">lei/m²</span><span lang="ru">лей/м²</span></span></a></li>
+        <li><a href="#viber"><span class="k">Viber</span><span class="v"><span lang="ro">Anunțuri oficiale</span><span lang="ru">Официальные объявления</span></span></a></li>
+        <li><a class="avarie" href="#avarii"><span class="k"><span lang="ro">Avarii, numere non-stop</span><span lang="ru">Аварии, круглосуточно</span></span><span class="v"><span lang="ro">Lift, apă, gaz, curent</span><span lang="ru">Лифт, вода, газ, свет</span></span></a></li>
+      </ul>
+    </div>
+  </div>
 
   <section id="cotizatie">
     <h2 lang="ro">Cât plătesc pe lună?</h2>
@@ -157,17 +137,6 @@ actualizat: 2026-12-19
       <button class="btn ghost" type="button" id="share"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-share"/></svg><span lang="ro">Trimiteți invitația unui vecin</span><span lang="ru">Отправить приглашение соседу</span></button>
       <p class="share-msg" id="share-status" aria-live="polite"></p>
     </div>
-  </section>
-
-  <section id="anunturi">
-    <h2 lang="ro">Anunțuri</h2>
-    <h2 lang="ru">Объявления</h2>
-    <ul class="anunturi">
-{%- assign lista = site.anunturi | sort: "date" | reverse %}{% for a in lista limit:1 %}
-      {% include anunt.html a=a scurt=true %}
-{%- endfor %}
-    </ul>
-    <p><a href="{{ site.baseurl }}/anunturi.html"><span lang="ro">Toate anunțurile</span><span lang="ru">Все объявления</span></a></p>
   </section>
 
   <section id="reparatii">

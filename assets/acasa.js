@@ -8,6 +8,7 @@
   // --- facade: 6 entrances, 9 floors; the reader's entrance is tinted
   var facadeSc = 0;
   function drawFacade() {
+    if (!$('facade')) return;
     var W = 880, top = 10, floors = 9, fh = 24, secW = W / 6, s = '';
     s += '<rect class="wall" x="0" y="' + top + '" width="' + W + '" height="' + (floors * fh + 12) + '"/>';
     if (facadeSc) s += '<rect class="mine" x="' + ((facadeSc - 1) * secW) + '" y="' + top + '" width="' + secW + '" height="' + (floors * fh + 12) + '"/>';
@@ -29,6 +30,7 @@
   }
   function facadeLabel() {
     var svg = document.querySelector('.facade');
+    if (!svg) return;
     var base = t('Fațada blocului cu cele 6 scări', 'Фасад дома с 6 подъездами');
     if (facadeSc) base += t('; scara dvs. este ' + facadeSc, '; ваш подъезд — ' + facadeSc);
     svg.setAttribute('aria-label', base);
@@ -36,7 +38,8 @@
   drawFacade(); facadeLabel();
 
   // --- general assembly notice: countdown, auto-switch when the assembly starts, calendar
-  var notice = $('vot'), deadline = new Date(notice.getAttribute('data-deadline'));
+  // (the home page built from _data/adunari.json has no countdown box: these do nothing then)
+  var notice = $('vot'), deadline = notice ? new Date(notice.getAttribute('data-deadline')) : null;
   function dayKey(d) {
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Chisinau', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d); }
     catch (e) { var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
@@ -44,6 +47,7 @@
   function ruDays(n) { var a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'день' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'дня' : 'дней'; }
   function roDays(n) { return n === 1 ? 'o zi' : n + ((n % 100 >= 20 || n % 100 === 0) ? ' de zile' : ' zile'); }
   function countdown() {
+    if (!notice) return;
     var now = new Date(), chip = $('countdown'), label = chip.querySelector('span');
     if (now >= deadline) {
       notice.classList.add('is-over'); chip.hidden = true; notice.setAttribute('aria-labelledby', 'vot-h2');
@@ -69,6 +73,7 @@
   }
   function calendar() {
     var ics = 'assets/ag-2026-10-29-' + APC.lang() + '.ics', cal = $('cal'), alt = $('cal-alt');
+    if (!cal || !alt) return;
     if (android) {
       cal.href = gcalUrl(); cal.target = '_blank'; cal.rel = 'noopener';
       alt.href = ics; alt.removeAttribute('target');

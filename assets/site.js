@@ -1,4 +1,4 @@
-/* APC Deleanu 3 — shared behaviour: language (RO/RU), larger text (A+),
+/* APC Deleanu 3 — shared behaviour: language (RO/RU), larger text (A+), light/dark, the folding header,
    back-to-top button, print helpers, document tables, the apartment picker and
    the "forget my apartment" buttons.
    Loaded at the end of every page. */
@@ -47,6 +47,47 @@
     setText(on); store.set('apc-text', on ? 'mare' : 'normal');
   });
 
+  // light / dark background (C2): the reader's choice wins over the phone's setting and is kept on this device.
+  // _includes/cap.html applies the stored choice before the page is drawn.
+  var dark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function theme() { return d.getAttribute('data-theme') || (dark && dark.matches ? 'dark' : 'light'); }
+  function showTheme() {
+    var now = theme();
+    each(document.querySelectorAll('[data-tema]'), function (b) { b.setAttribute('data-now', now); });
+    fire('apc:tema', now);
+  }
+  each(document.querySelectorAll('[data-tema]'), function (b) {
+    b.addEventListener('click', function () {
+      var next = theme() === 'dark' ? 'light' : 'dark';
+      d.setAttribute('data-theme', next); store.set('apc-tema', next); showTheme();
+    });
+  });
+  if (dark && dark.addEventListener) dark.addEventListener('change', showTheme);
+  showTheme();
+
+  // the header stays at the top: scrolling down folds it to the menu row (on a phone it slides away and
+  // the bar at the bottom stays); scrolling up unfolds it. The fold is done with "top", so nothing on the page moves.
+  var head = document.querySelector('.site-head'), headTop = document.querySelector('.head-top');
+  if (head && headTop) {
+    var measure = function () { d.style.setProperty('--head-top-h', headTop.offsetHeight + 'px'); };
+    var lastH = window.pageYOffset, busyH = false;
+    var fold = function () {
+      var y = window.pageYOffset;
+      if (y < headTop.offsetHeight + 40 || head.contains(document.activeElement)) d.classList.remove('head-mic');
+      else if (y > lastH + 8) d.classList.add('head-mic');
+      else if (y < lastH - 8) d.classList.remove('head-mic');
+      if (Math.abs(y - lastH) > 8) lastH = y;
+      busyH = false;
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    document.addEventListener('apc:text', measure);
+    document.addEventListener('apc:lang', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    window.addEventListener('scroll', function () { if (!busyH) { busyH = true; window.requestAnimationFrame(fold); } }, { passive: true });
+    head.addEventListener('focusin', function () { d.classList.remove('head-mic'); });
+  }
+
   // "Sus" appears when the reader scrolls back up far down the page, so it never sits on text being read
   var up = document.querySelector('.to-top');
   if (up) {
@@ -79,7 +120,7 @@
     b.addEventListener('click', function () {
       APC.forget();
       if (b.getAttribute('data-forget') === 'all') {
-        try { localStorage.removeItem('apc-lang'); localStorage.removeItem('apc-text'); } catch (e) {}
+        try { localStorage.removeItem('apc-lang'); localStorage.removeItem('apc-text'); localStorage.removeItem('apc-tema'); } catch (e) {}
         location.reload(); return;
       }
       var box = document.getElementById(b.getAttribute('data-forget'));

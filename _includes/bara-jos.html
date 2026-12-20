@@ -1,0 +1,8 @@
+{%- comment -%} Bara de jos de pe telefon (varianta C2): aceleași pagini ca meniul de sus, fără Contact (e în subsol). {%- endcomment -%}
+<nav class="tabbar" aria-label="Meniu rapid / Быстрое меню">
+  <ul>
+{%- for m in site.data.meniu %}{% unless m.id == "contact" %}
+    <li><a href="{{ m.url | relative_url }}"{% if m.id == "avarii" %} class="tab-avarii"{% endif %}{% if page.meniu == m.id %} aria-current="page"{% endif %}><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#{{ m.icon }}"/></svg><span lang="ro">{{ m.ro }}</span><span lang="ru">{{ m.ru }}</span></a></li>
+{%- endunless %}{% endfor %}
+  </ul>
+</nav>
