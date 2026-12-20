@@ -624,17 +624,25 @@ section h2 { font-size: clamp(1.35rem, 3.5vw, 1.7rem); }
 .card { border-radius: 14px; }
 .field input { border-radius: 10px; }
 
-/* footer: a dark band across the whole width */
-.foot-band { background: #1d2733; color: #e8edf1; margin-top: 2rem; }
-.foot-band .site-foot { border-top: 0; padding-top: 2rem; color: #e8edf1; }
-.foot-band .site-foot h2 { color: #fff; }
-.foot-band a { color: #9fd8bd; }
-.foot-band a:hover { color: #c7ecda; }
-.foot-band .hint, .foot-band .site-foot .addr, .foot-band .site-foot .foot-links { color: #c3ccd5; }
-.foot-band .btn.ghost { background: transparent; color: #9fd8bd; border-color: #9fd8bd; }
-.foot-band .btn.ghost:hover { background: rgba(159, 216, 189, .12); }
-.foot-band :focus-visible { outline-color: #fff; }
-@media print { .foot-band { background: none; color: #000; } .site-head .menu { display: none; } }
+/* footer: follows the light/dark choice; three short columns and one line of small print */
+.foot-band { background: var(--card); border-top: 1px solid var(--line); margin-top: 2.5rem; }
+.foot-band .site-foot { border-top: 0; padding: 2rem 0 1.25rem; }
+.site-foot .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+@media (min-width: 761px) { .site-foot .foot-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; } }
+.site-foot .foot-name { display: flex; align-items: center; gap: .5rem; margin: 0 0 .4rem; font-family: var(--serif); font-weight: 700; font-size: 1.2rem; }
+.site-foot .foot-name .ic { width: 1.5rem; height: 1.5rem; color: var(--green); }
+.site-foot .addr { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+.site-foot h2.foot-k { font-family: var(--sans); font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 .6rem; }
+.site-foot .foot-mail { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.site-foot .foot-mail .ic { width: 1.3rem; height: 1.3rem; }
+.site-foot .foot-mail:hover { text-decoration: underline; }
+.foot-list { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .55rem; }
+.foot-list a { font-weight: 700; text-decoration: none; color: var(--ink); }
+.foot-list a:hover { color: var(--green-dark); text-decoration: underline; }
+.foot-list a.foot-avarii { color: var(--danger); }
+.site-foot .foot-list .hint { display: block; color: var(--muted); font-size: .9rem; line-height: 1.4; margin-top: .1rem; }
+.site-foot .foot-note { max-width: none; margin: 1.75rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+@media print { .foot-band { background: none; border: 0; } .site-head .menu { display: none; } }
 
 /* ------------------------------------------------------------------------------------------------
    Varianta C2 (20.12.2026): antetul rămâne sus și se strânge la derulare, bara de jos pe telefon,
