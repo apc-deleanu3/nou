@@ -2,7 +2,7 @@ title: APC Deleanu 3
 description: Asociația de proprietari A.P.C. A0120-0351, str. Liviu Deleanu 3, Chișinău
 lang: ro
 url: https://apc-deleanu3.github.io
-# Copia de previzualizare (repo apc-deleanu3/nou): stă la /nou/, are banda „Previzualizare”,
+# Copia de test (repo apc-deleanu3/nou): stă la /nou/, are banda „Previzualizare”,
 # noindex și formularul de sugestii oprit. Pe site-ul oficial: baseurl "" și previzualizare: false.
 baseurl: "/nou"
 previzualizare: true

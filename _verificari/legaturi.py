@@ -15,7 +15,9 @@ from urllib.parse import unquote, urljoin, urlparse
 
 AICI = os.path.dirname(os.path.abspath(__file__))
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(AICI, '..', '_preview', '_site')
-BAZA = '/nou'          # baseurl din _config.yml
+_cfg = open(os.path.join(AICI, '..', '_config.yml'), encoding='utf-8').read()
+_m = re.search(r'^baseurl:\s*"([^"]*)"', _cfg, re.M)
+BAZA = _m.group(1) if _m else ''          # baseurl din _config.yml: "/nou" pe copia de previzualizare, "" pe site-ul oficial
 SITE_ABS = 'https://apc-deleanu3.github.io' + BAZA + '/'
 
 pagini = {}
@@ -42,7 +44,7 @@ for adresa, s in sorted(pagini.items()):
             continue
         u = urlparse(urljoin('https://x' + adresa, h))
         cale = unquote(u.path)
-        if not cale.startswith(BAZA):
+        if BAZA and not cale.startswith(BAZA):
             probleme.append((adresa, h, 'în afara site-ului')); continue
         rel = cale[len(BAZA):] or '/'
         if rel.endswith('/'):

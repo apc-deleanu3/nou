@@ -1,7 +1,7 @@
-> **Acesta este repo-ul copiei de previzualizare** (apc-deleanu3/nou), publicată la https://apc-deleanu3.github.io/nou/.
-> Site-ul oficial rămâne în apc-deleanu3/apc-deleanu3.github.io. Aici `_config.yml` are `baseurl: "/nou"` și
-> `previzualizare: true` (banda galbenă, noindex, formularul de sugestii oprit). La trecerea pe site-ul oficial
-> se pun înapoi `baseurl: ""` și `previzualizare: false`; restul fișierelor rămân la fel.
+> **Copia de test** (apc-deleanu3/nou), publicată la https://apc-deleanu3.github.io/nou/ (banda galbenă, noindex,
+> formularul de sugestii oprit). Din 20.12.2026 site-ul oficial este chiar acest site, în apc-deleanu3/apc-deleanu3.github.io
+> (versiunea veche: /old/). Schimbările se încearcă întâi aici, apoi se copiază pe site-ul oficial; singura diferență
+> rămâne `_config.yml`: aici `baseurl: "/nou"` și `previzualizare: true`, acolo `baseurl: ""` și `previzualizare: false`.
 > Previzualizare locală: `python _preview/construieste.py --serve` → http://localhost:4000/nou/
 
 # apc.deleanu3

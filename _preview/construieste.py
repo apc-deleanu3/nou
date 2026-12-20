@@ -883,7 +883,8 @@ def check_page(url, body, errors, notes):
             h = base64.b64encode(hashlib.sha256(sm.group(1).encode("utf-8")).digest()).decode()
             if h not in allowed:
                 notes.append(f"CSP {url}: un script din pagină nu are amprenta în _includes/csp.html: 'sha256-{h}'")
-    elif url.endswith((".html", "/")):
+    elif url.endswith((".html", "/")) and not url.startswith("/old/"):
+        # old/ = versiunea veche a site-ului, arhivă fără CSP (20.12.2026); nu se mai schimbă
         notes.append(f"CSP {url}: pagina nu are politica de securitate (include csp.html)")
     for pm in re.finditer(r"class=[\"']ph[\"'][^>]*>(.*?)</", body, re.S):
         txt = re.sub(r"<[^>]+>", "", pm.group(1)).strip()
