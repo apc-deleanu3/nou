@@ -2,7 +2,7 @@
 title: "Dacă nu plătiți la timp"
 title_ru: "Если вы не платите вовремя"
 description: "Ce se întâmplă dacă nu plătiți la timp cotizația la asociația de proprietari de pe str. Liviu Deleanu 3: dobânda legală, colectarea datoriei, graficul de plată."
-meniu: plati
+meniu: bani
 categorie: ghiduri
 ordine: 1
 icon: i-help-circle

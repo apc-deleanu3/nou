@@ -1,58 +1,59 @@
 /* APC Deleanu 3 — shared styles. Sizes are in rem so the reader's own text-size
    setting is respected; html[data-text="mare"] (the A+ button) enlarges everything. */
-/* Fonturile PT Sans și PT Serif (ParaType, licență SIL OFL 1.1, assets/fonturi/OFL.txt) sunt găzduite pe site:
+/* Fontul Golos Text (licență SIL OFL 1.1, assets/fonturi/OFL.txt) este găzduit pe site:
    nicio cerere nu pleacă spre alt server. Browserul descarcă doar subsetul de care are nevoie pagina
    (latin, latin-ext pentru ș ț ă î â, chirilic). */
-@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonturi/pt-sans-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonturi/pt-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonturi/pt-sans-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
-@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/pt-sans-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/pt-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-@font-face { font-family: "PT Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/pt-sans-cyrillic-700-normal.woff2) format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
-@font-face { font-family: "PT Serif"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/pt-serif-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "PT Serif"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/pt-serif-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-@font-face { font-family: "PT Serif"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/pt-serif-cyrillic-700-normal.woff2) format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonturi/golos-text-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonturi/golos-text-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonturi/golos-text-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonturi/golos-text-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonturi/golos-text-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonturi/golos-text-cyrillic-600-normal.woff2) format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/golos-text-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/golos-text-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonturi/golos-text-cyrillic-700-normal.woff2) format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
 :root {
-  --paper: #f5f7f6;
+  --paper: #f2f5f6;
   --card: #ffffff;
-  --ink: #1d2733;
-  --muted: #4a545e;        /* 7.2:1 on paper */
-  --concrete: #c9d0d6;
-  --line: #dde3e7;
-  --line-strong: #7d8893;  /* field and control borders, 3:1 on paper */
-  --green: #286e50;        /* buttons, 6.1:1 with white text */
-  --green-dark: #1f5a40;   /* links, hover */
+  --ink: #1b2a30;
+  --muted: #4a5960;        /* 6.9:1 on paper */
+  --concrete: #c7d2d5;
+  --line: #dbe4e6;
+  --line-strong: #7a898f;  /* field and control borders, 3:1 on paper */
+  --green: #0f5c63;        /* teal: buttons, 7.7:1 with white text */
+  --green-dark: #0b4a50;   /* links, hover */
   --on-green: #ffffff;
-  --green-tint: #e7f2ec;
+  --green-tint: #e3efee;
   --pin: #f2c94c;
   --pin-tint: #fff7de;
   --danger: #a3261e;
-  --bar-accent: #286e50;
+  --bar-accent: #0f5c63;
   --bar-muted: #8a949e;
   --radius: 8px;
   --radius-lg: 12px;
-  /* PT Sans / PT Serif are served from assets/fonturi (see @font-face above); the rest are fallbacks */
-  --serif: "PT Serif", "Noto Serif", Georgia, "Times New Roman", serif;
-  --sans: "PT Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  /* Golos Text is served from assets/fonturi (see @font-face above); the rest are fallbacks.
+     One font for text and headings; --serif is kept as a name so older rules keep working. */
+  --serif: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --sans: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
   color-scheme: light;
 }
 /* dark: from the phone's setting, or chosen with the sun/moon button (data-theme on <html>, site.js) */
 @media screen {
   :root[data-theme="dark"] {
-    --paper: #151b21; --card: #1d252d; --ink: #e8edf1; --muted: #b6c0ca;
-    --concrete: #3a4550; --line: #2c3640; --line-strong: #6f7d8a;
-    --green: #5bb58b; --green-dark: #7dcaa4; --on-green: #0f1f17; --green-tint: #1f3a2e;
-    --pin-tint: #2c2715; --danger: #ff8a80; --bar-accent: #5bb58b; --bar-muted: #6f7a85;
+    --paper: #12191c; --card: #1a2428; --ink: #e6eef0; --muted: #b3c1c5;
+    --concrete: #364549; --line: #283539; --line-strong: #6c7e84;
+    --green: #5fbcc1; --green-dark: #8dd3d6; --on-green: #0b1d20; --green-tint: #173438;
+    --pin-tint: #2c2715; --danger: #ff8a80; --bar-accent: #5fbcc1; --bar-muted: #6c7a80;
     color-scheme: dark;
   }
   :root[data-theme="dark"] ::placeholder { color: #98a3ae; }
 }
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #151b21; --card: #1d252d; --ink: #e8edf1; --muted: #b6c0ca;
-    --concrete: #3a4550; --line: #2c3640; --line-strong: #6f7d8a;
-    --green: #5bb58b; --green-dark: #7dcaa4; --on-green: #0f1f17; --green-tint: #1f3a2e;
-    --pin-tint: #2c2715; --danger: #ff8a80; --bar-accent: #5bb58b; --bar-muted: #6f7a85;
+    --paper: #12191c; --card: #1a2428; --ink: #e6eef0; --muted: #b3c1c5;
+    --concrete: #364549; --line: #283539; --line-strong: #6c7e84;
+    --green: #5fbcc1; --green-dark: #8dd3d6; --on-green: #0b1d20; --green-tint: #173438;
+    --pin-tint: #2c2715; --danger: #ff8a80; --bar-accent: #5fbcc1; --bar-muted: #6c7a80;
     color-scheme: dark;
   }
 }
@@ -71,7 +72,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 a { color: var(--green-dark); text-underline-offset: .15em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--pin); }
-h1, h2, h3 { font-family: var(--serif); line-height: 1.2; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; }
 h1 { font-size: clamp(2rem, 6vw, 3rem); margin: .3rem 0 .6rem; letter-spacing: -.01em; }
 h2 { font-size: 1.55rem; margin: 0 0 .7rem; }
 h3 { font-size: 1.2rem; margin: 1.2rem 0 .4rem; }
@@ -706,9 +707,9 @@ html.head-mic .site-head { top: calc(-1 * var(--head-fold, 0px)); box-shadow: 0 
 .azi-h h1 { margin: .1rem 0 0; font-size: clamp(1.8rem, 5vw, 2.5rem); }
 .azi { display: grid; gap: 1rem; margin-bottom: 1.75rem; }
 @media (min-width: 900px) { .azi { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; } }
-.ag-card { background: #286e50; color: #fff; border-radius: 18px; padding: 1.1rem 1.2rem 1.25rem; }
-:root[data-theme="dark"] .ag-card { background: #1f4d3a; }
-@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ag-card { background: #1f4d3a; } }
+.ag-card { background: #0f5c63; color: #fff; border-radius: 18px; padding: 1.1rem 1.2rem 1.25rem; }
+:root[data-theme="dark"] .ag-card { background: #134a50; }
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ag-card { background: #134a50; } }
 .ag-card a { color: #fff; }
 .ag-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; align-items: center; font-size: .92rem; }
 .ag-tag { background: rgba(255, 255, 255, .16); border-radius: 999px; padding: .15rem .65rem; font-weight: 700; }
@@ -730,8 +731,8 @@ html.head-mic .site-head { top: calc(-1 * var(--head-fold, 0px)); box-shadow: 0 
   .ag-steps b { display: block; }
 }
 .ag-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; }
-.ag-actions .btn { background: #fff; color: #1f5a40; border-color: #fff; }
-.ag-actions .btn:hover { background: #e7f2ec; }
+.ag-actions .btn { background: #fff; color: #0b4a50; border-color: #fff; }
+.ag-actions .btn:hover { background: #e3efee; }
 .ag-actions a:not(.btn) { font-weight: 700; min-height: 2.75rem; display: inline-flex; align-items: center; }
 
 .azi-side h2 { font-size: 1.3rem; margin: .2rem 0 .6rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
@@ -799,7 +800,29 @@ html.head-mic .site-head { top: calc(-1 * var(--head-fold, 0px)); box-shadow: 0 
 
 /* the turnout bar on the home page: a mark at the quorum, so it is clear the vote went past it */
 .ag-meter.has-prag { overflow: visible; margin-bottom: 2.1rem; }
-.ag-meter .prag { position: absolute; top: -.35rem; bottom: -.35rem; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #f2c94c; box-shadow: 0 0 0 1.5px #1f5a40; }
+.ag-meter .prag { position: absolute; top: -.35rem; bottom: -.35rem; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #f2c94c; box-shadow: 0 0 0 1.5px #0b4a50; }
 .ag-meter .prag-l { position: absolute; top: calc(100% + .2rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .8rem; font-weight: 700; color: #f2c94c; }
 .ag-steps { grid-auto-flow: row; }
 @media (min-width: 900px) { .ag-steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+
+/* ---- Varianta G: „Apartamentul meu” (apartament.html) și cardul spre ea de pe prima pagină ---- */
+.lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 1.2rem; }
+.ap-more { margin: 1.5rem 0; align-items: start; }
+.ap-more .card h2, .ap-ag h2 { font-size: 1.25rem; }
+.ap-more .facade { margin-top: .3rem; }
+#sc-out { margin: .6rem 0 0; }
+.ap-ag { margin: 0 0 1.75rem; }
+.ap-ag .who { font-weight: 700; margin: 0 0 .3rem; }
+.ap-link { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) auto; gap: .8rem; align-items: center; padding: .8rem .9rem; background: var(--green-tint); border: 1px solid transparent; border-radius: 14px; color: var(--ink); text-decoration: none; line-height: 1.3; }
+.ap-link:hover { border-color: var(--green); }
+.ap-link .ap-ic { display: flex; align-items: center; justify-content: center; width: 3.2rem; height: 3.2rem; border-radius: 10px; background: var(--green); color: var(--on-green); }
+.ap-link .ap-ic .ic { width: 1.5rem; height: 1.5rem; }
+.ap-link b { display: block; font-size: 1.05rem; }
+.ap-link .ap-saved { font-weight: 400; color: var(--muted); }
+.ap-link .sub { display: block; color: var(--muted); font-size: .95rem; margin-top: .1rem; }
+.ap-link .go { color: var(--green-dark); }
+/* menu items with a short label ("Al meu"): the long one where the menu has its own line, the short one in the single header row */
+.menu .lbl-scurt { display: none; }
+@media (min-width: 1100px) { .site-head .menu .lbl-lung { display: none; } .site-head .menu .lbl-scurt { display: inline; } }
+/* the single header row has no room for 7 icons: text only there (icons stay in the second-row menu and the bottom bar) */
+@media (min-width: 1100px) { .site-head .head-menu .menu .ic { display: none; } .site-head .head-menu .menu a { padding: 0 .55rem; } .site-head .head-menu .menu { min-width: 0; } }

@@ -5,8 +5,8 @@
     "titlu": { "ro": "Adunarea Generală anuală 2027", "ru": "Годовое общее собрание 2027" },
     "detalii": [
       { "k": { "ro": "Când", "ru": "Когда" },
-        "v": { "ro": "La începutul anului 2027. Data, ora și locul se anunță cu cel puțin 10 zile înainte, pe canalul Viber „Anunțuri APC Deleanu 3” și pe panoul informativ din fiecare scară.",
-               "ru": "В начале 2027 года. Дата, время и место объявляются не менее чем за 10 дней — в Viber-канале «Anunțuri APC Deleanu 3» и на информационном стенде в каждом подъезде." } },
+        "v": { "ro": "Data nu este stabilită încă. Ziua, ora și locul se anunță cu cel puțin 10 zile înainte, pe canalul Viber „Anunțuri APC Deleanu 3” și pe panoul informativ din fiecare scară.",
+               "ru": "Дата ещё не определена. День, время и место объявляются не менее чем за 10 дней — в Viber-канале «Anunțuri APC Deleanu 3» и на информационном стенде в каждом подъезде." } },
       { "k": { "ro": "Ordinea de zi și forma", "ru": "Повестка и форма" },
         "v": { "ro": "Se publică aici și în înștiințare, odată cu data adunării.",
                "ru": "Публикуются здесь и в уведомлении вместе с датой собрания." } },

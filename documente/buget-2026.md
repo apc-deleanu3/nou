@@ -2,7 +2,7 @@
 title: "Bugetul asociației 2026"
 title_ru: "Бюджет ассоциации на 2026 год"
 description: "Bugetul 2026 al A.P.C. A0120-0351, aprobat de Adunarea Generală (același și pentru 2027): cotizația lunară pe m², cheltuielile, fondul de reparație și taxa de aderare."
-meniu: plati
+meniu: bani
 categorie: buget
 ordine: 1
 stare: adoptat

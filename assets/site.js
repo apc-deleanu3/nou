@@ -178,7 +178,8 @@
     },
     // the same rule as data-until / data-from, for texts built in scripts
     past: function (iso) { return Date.now() >= Date.parse(iso); },
-    fmt: function (n) { return Number(n).toLocaleString('ro-MD', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); },
+    // 1 087,08: thousands with a space, as in the association's documents (ro-MD would write 1.087,08)
+    fmt: function (n) { return Number(n).toLocaleString('ro-MD', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\./g, '\u00a0'); },
     onLang: function (fn) { document.addEventListener('apc:lang', function (e) { fn(e.detail); }); },
     // "Ap. 24A", "24 a" and "24а" (Cyrillic a) all mean apartment 24a
     apKey: function (v) { return String(v || '').toLowerCase().replace(/а/g, 'a').replace(/^ap(\.|artament(ul)?)?\s*/, '').replace(/[\s.]/g, ''); },
