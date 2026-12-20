@@ -10,7 +10,7 @@ Site-ul public al asociației de proprietari **A.P.C. A0120-0351** (str. Liviu D
 
 | Fișier | Ce este |
 |---|---|
-| `index.html` | Pagina blocului: „Ce e nou în bloc” (caseta adunării, scrisă din `_data/adunari.json`, câmpul `acasa`; ultimele anunțuri din `_anunturi/`; cotizația și fondul din `_data/bani.json`), cât plătesc (după numărul apartamentului) și unde merg banii, canalele Viber (coduri QR, „Trimite invitația”), reparații (lista lucrărilor aprobate, cu stadiul, costul și sursa banilor), documente, avarii și urgențe, întrebări frecvente, contact. |
+| `index.html` | Pagina blocului: „Ce e nou în bloc” (caseta adunării, scrisă din `_data/adunari.json`, câmpul `acasa`; ultimele trei anunțuri din `_anunturi/`, fiecare cu legătură spre pagina lui), cât plătesc (după numărul apartamentului) și unde merg banii, canalele Viber (coduri QR, „Trimite invitația”), reparații (lista lucrărilor aprobate, cu stadiul, costul și sursa banilor), documente, avarii și urgențe, întrebări frecvente, contact. |
 | `404.html` | Pagina arătată pentru o adresă greșită; legăturile încep cu `/`, fiindcă pagina poate apărea la orice adresă (ca peste tot pe site). |
 | `robots.txt` | Paginile pot apărea în căutări; dosarul `data/` nu se indexează. Nu ascunde nimic: tot ce este pe site este public. |
 | `adunari.html` | Adunările generale: următoarea adunare (din `_data/adunari.json`: data, forma, ordinea de zi, unde se predă buletinul), cum hotărăște adunarea, cine votează, „Tipăriți «Cum se votează» (A4)” și adunările trecute cu legături la rezultate. Contorul de participare citește `data/vot.json` (numai totalul, rotunjit în jos la 5) și se arată doar cât cifra are cel mult 5 zile. |
@@ -40,7 +40,7 @@ Site-ul public al asociației de proprietari **A.P.C. A0120-0351** (str. Liviu D
     "hotarare": "Adunarea Generală din 05.10.2026, pct. 5", "hotarare_ru": "Общее собрание 05.10.2026, п. 5" }
   ```
   `scara: 0` = tot blocul; `1`–`6` = doar scara respectivă. `stare`: `aprobata`, `executie` sau `finalizata`. Câmpurile `_ru`, `sursa` și `hotarare` sunt opționale. Pagina blocului arată lista, iar calculatorul împarte costurile pe apartamente. Fără nume de firme cu prețuri din contracte nepublice și fără nume de persoane.
-- **Un anunț nou:** un fișier în `_anunturi/`, cu numele `AAAA-LL-ZZ-subiect.md`; copiați unul existent.
+- **Un anunț nou:** un fișier în `_anunturi/`, cu numele `AAAA-LL-ZZ-subiect.md`; copiați unul existent. Fiecare anunț are pagina lui, `/anunturi/AAAA-LL-ZZ-subiect.html` (`_layouts/anunt.html`), care rămâne și după `expira`, cu o notă că nu mai este de actualitate; din listă și de pe pagina blocului dispare singur.
 - **Tarifele și bugetul:** numai în `_data/bani.json` (după o hotărâre a adunării sau o factură nouă). Pagina „Bani” și calculatorul de pe pagina blocului se schimbă singure.
 - **Datele de plată:** nu se publică pe site (IBAN, IDNO, banca). Secțiunea „Cum plătesc?” trimite la factura lunară și la adresa de e-mail a asociației.
 - **Caseta adunării de pe pagina blocului:** se scrie singură din `_data/adunari.json`: prima adunare care are câmpul `acasa` (eticheta, titlul, câte apartamente au votat, pașii cu date, butonul spre rezultate), iar ultimul pas, punctat, vine din adunarea în pregătire (`acasa_pas`). La o adunare nouă: mutați `acasa` pe ea și schimbați textele. Fișierele `assets/ag-2026-10-29-*.ics` au rămas de la adunarea din 29.10.2026.

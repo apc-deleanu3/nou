@@ -237,7 +237,6 @@ details.money[open] > summary { margin-bottom: .4rem; }
 .doc-link { display: flex; align-items: center; gap: .9rem; padding: .9rem 1rem; min-height: 3.5rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); color: var(--ink); text-decoration: none; }
 .doc-link:hover { border-color: var(--green); }
 .doc-link > .ic { color: var(--green); width: 1.6rem; height: 1.6rem; }
-.doc-link .txt { flex: 1; min-width: 0; }
 .doc-link .t { display: block; font-weight: 700; font-size: 1.1rem; color: var(--green-dark); text-decoration: underline; text-underline-offset: .15em; }
 .doc-link .d { display: block; color: var(--muted); }
 .doc-link .go { color: var(--muted); }
@@ -761,3 +760,32 @@ html.head-mic .site-head { top: calc(-1 * var(--head-fold, 0px)); box-shadow: 0 
   body { padding-bottom: 0; }
 }
 .azi-side section { border-top: 0; padding-top: 0; margin-top: 0; }
+
+/* document library: title in the text colour, status as a small coloured label on the right
+   (under the summary on a phone), so it no longer looks like a second link */
+.doc-link { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "ic t tag go" "ic d d go"; column-gap: .9rem; row-gap: .15rem; align-items: center; }
+.doc-link > .ic:first-child { grid-area: ic; align-self: start; margin-top: .15rem; }
+.doc-link .t { grid-area: t; color: var(--ink); text-decoration: none; }
+.doc-link:hover .t { color: var(--green-dark); text-decoration: underline; }
+.doc-link .d { grid-area: d; }
+.doc-link .go { grid-area: go; }
+.doc-link .tag { grid-area: tag; justify-self: end; display: inline-flex; align-items: center; gap: .4rem; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: .85rem; font-weight: 700; white-space: nowrap; color: var(--green-dark); }
+.doc-link .tag::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; flex: none; }
+.doc-link .tag-ok { color: #23704c; }
+.doc-link .tag-info { color: #2f5f9e; }
+.doc-link .tag-draft { color: #8a5a00; background: none; }
+.doc-link .tag-old { color: var(--muted); background: none; }
+:root[data-theme="dark"] .doc-link .tag-ok { color: #7dcaa4; } :root[data-theme="dark"] .doc-link .tag-info { color: #8fb6ec; } :root[data-theme="dark"] .doc-link .tag-draft { color: #e8c46a; }
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .doc-link .tag-ok { color: #7dcaa4; } :root:not([data-theme="light"]) .doc-link .tag-info { color: #8fb6ec; } :root:not([data-theme="light"]) .doc-link .tag-draft { color: #e8c46a; } }
+@media (max-width: 640px) {
+  .doc-link { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ic t go" "ic d go" "ic tag go"; }
+  .doc-link .tag { justify-self: start; white-space: normal; margin-top: .2rem; }
+}
+
+/* one announcement on its own page */
+.anunt-pag { max-width: 46rem; }
+.anunt-pag h1 { margin-top: .2rem; }
+.anunt-pag .anunt-d { margin: .5rem 0 0; }
+.anunt-exp { padding: .6rem .9rem; border-radius: var(--radius); background: var(--pin-tint); border: 1px solid var(--pin); }
+.anunt h3 a { color: var(--ink); text-decoration: none; }
+.anunt h3 a:hover { color: var(--green-dark); text-decoration: underline; }

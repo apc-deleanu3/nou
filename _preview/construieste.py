@@ -813,6 +813,13 @@ def build():
                 doc["path"] = f"_{name}/{f.name}"
                 doc["collection"] = name
                 doc["content"] = markdown(body)
+                if opts and opts.get("output"):
+                    # like Jekyll: permalink /anunturi/:name:output_ext; the page is rendered with its layout
+                    perm = str(opts.get("permalink") or f"/{name}/:name:output_ext")
+                    doc["url"] = perm.replace(":name", f.stem).replace(":output_ext", ".html").replace(":title", doc["slug"])
+                    page = dict(doc)
+                    page.update({"url": doc["url"], "name": f.name, "ext": ".md", "_body": body})
+                    pages.append(page)
                 docs.append(doc)
         docs.sort(key=lambda d: str(d.get("date", "")))
         collections[name] = docs

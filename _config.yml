@@ -9,20 +9,27 @@ previzualizare: true
 markdown: kramdown
 # Versiunea fișierelor style.css, site.js, icons.svg și a celorlalte din assets/: după orice schimbare
 # a lor, puneți aici data zilei (AAAAMMZZ). Toate paginile o citesc de aici.
-versiune: "2026122005"
+versiune: "2026122006"
 defaults:
   - scope:
       path: "documente"
     values:
       layout: doc
+  - scope:
+      path: ""
+      type: "anunturi"
+    values:
+      layout: anunt
+      meniu: acasa
 exclude:
   - README.md
 
 kramdown:
   toc_levels: "2"
 
-# Anunțurile de durată (R5): un fișier _anunturi/AAAA-LL-ZZ-titlu.md fiecare; apar pe anunturi.html
-# și ultimele 3 pe pagina blocului. Fără pagini proprii.
+# Anunțurile de durată (R5): un fișier _anunturi/AAAA-LL-ZZ-titlu.md fiecare; fiecare are pagina lui
+# (/anunturi/AAAA-LL-ZZ-titlu.html, _layouts/anunt.html), toate sunt pe anunturi.html, ultimele 3 pe pagina blocului.
 collections:
   anunturi:
-    output: false
+    output: true
+    permalink: /anunturi/:name:output_ext
