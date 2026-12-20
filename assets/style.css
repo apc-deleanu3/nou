@@ -676,8 +676,6 @@ html.head-mic .site-head { top: calc(-1 * var(--head-fold, 0px)); box-shadow: 0 
 .tabbar { display: none; }
 @media (max-width: 760px) {
   .head-menu { display: none; }
-  html.head-mic .site-head { box-shadow: none; }
-  [id] { scroll-margin-top: 1rem; }
   .site-head .topbar { flex-wrap: nowrap; }
   .site-head .brand { font-size: 1.05rem; white-space: nowrap; }
   .tools { gap: .35rem; }
@@ -831,6 +829,6 @@ html.head-mic .site-head { top: calc(-1 * var(--head-fold, 0px)); box-shadow: 0 
 /* phone: the emergency numbers are not in the bottom bar (Contact is), so the home page has a red button at the top */
 .avarii-btn { display: none; }
 @media (max-width: 760px) {
-  .avarii-btn { display: flex; align-items: center; gap: .6rem; margin: .8rem 0 0; padding: .75rem 1rem; min-height: 3rem; border: 2px solid var(--danger); border-radius: 14px; color: var(--danger); font-weight: 700; text-decoration: none; background: var(--card); }
+  .avarii-btn { display: flex; align-items: center; gap: .6rem; margin: .8rem 0 0; padding: .75rem 1rem; min-height: 3rem; border: 2px solid var(--danger); border-radius: 14px; color: var(--danger); font-weight: 700; text-decoration: none; background: var(--card); margin: 0 0 1.1rem; }
   .avarii-btn .ic { width: 1.4rem; height: 1.4rem; flex: none; }
 }

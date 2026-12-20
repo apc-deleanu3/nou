@@ -14,7 +14,6 @@ actualizat: 2026-12-19
     <p class="addr" lang="ru">ул. Ливиу Деляну 3, Кишинёв · 222&nbsp;квартиры · 6&nbsp;подъездов</p>
     <h1 lang="ro">Ce e nou în bloc</h1>
     <h1 lang="ru">Что нового в доме</h1>
-    <a class="avarii-btn" href="#avarii"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-phone-call"/></svg><span lang="ro">Avarii: numere de urgență</span><span lang="ru">Аварии: экстренные телефоны</span></a>
   </div>
 
 {%- comment -%} Caseta adunării se scrie singură din _data/adunari.json (câmpul „acasa”); anunțurile din _anunturi; cifrele din _data/bani.json. {%- endcomment -%}
@@ -40,6 +39,7 @@ actualizat: 2026-12-19
     </section>
 {%- endif %}
     <div class="azi-side">
+      <a class="avarii-btn" href="#avarii"><svg class="ic" aria-hidden="true"><use xlink:href="{{ site.baseurl }}/assets/icons.svg?v={{ site.versiune }}#i-phone-call"/></svg><span lang="ro">Avarii: numere de urgență</span><span lang="ru">Аварии: экстренные телефоны</span></a>
       <section id="anunturi" aria-labelledby="an-h">
         <h2 id="an-h"><span><span lang="ro">Anunțuri</span><span lang="ru">Объявления</span></span><a href="{{ site.baseurl }}/anunturi.html"><span lang="ro">Toate</span><span lang="ru">Все</span></a></h2>
         <ul class="azi-news">

@@ -66,12 +66,13 @@
   showTheme();
 
   // the header stays at the top. Wide screen: brand, menu and buttons on one row, which simply stays.
-  // Narrower screen: scrolling down folds away the row above the menu; on a phone the whole header slides
-  // away and the bar at the bottom stays. Scrolling up unfolds it. Done with "top", so nothing on the page moves.
+  // Narrower screen: scrolling down folds away the row above the menu. On a phone the header stays whole
+  // (nothing to fold: the menu is in the bar at the bottom). Scrolling up unfolds it. Done with "top", so nothing on the page moves.
   var head = document.querySelector('.site-head'), hmenu = document.querySelector('.head-menu');
   if (head) {
     var measure = function () {
-      var fold = head.offsetHeight + 2;
+      // phone (the menu row is hidden, the bar at the bottom is used): the header never moves (Art, 20.12.2026)
+      var fold = 0;
       if (hmenu && hmenu.offsetParent) {
         var off = hmenu.getBoundingClientRect().top - head.getBoundingClientRect().top;
         fold = off > 8 ? off : 0;
