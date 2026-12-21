@@ -1,4 +1,4 @@
-/* APC Deleanu 3 — the home page: assembly notice, Viber, works, the saved apartment on the link card.
+/* APC Deleanu 3 — the home page: assembly notice, Viber, works, the saved apartment on the „Cât plătesc eu” card.
    The monthly bill of one apartment is on bani.html, in „Cât plătesc eu” (apartament.js).
    Loaded after site.js (window.APC). */
 (function () {
@@ -8,6 +8,9 @@
 
   // vechea adresă /#avarii (secțiunea de pe prima pagină, până la 21.12.2026) duce la pagina Avarii
   if (location.hash === '#avarii') { location.replace('avarii.html'); return; }
+  // vechile ancore ale banilor de pe prima pagină (#cotizatie, #plati, #money: calculatorul, plata, „Unde merg banii”) duc la Bani
+  if (/^#(cotizatie|plati)$/.test(location.hash)) { location.replace('bani.html' + location.hash); return; }
+  if (location.hash === '#money') { location.replace('bani.html'); return; }
 
   // --- general assembly notice: countdown, auto-switch when the assembly starts, calendar
   // (the home page built from _data/adunari.json has no countdown box: these do nothing then)
