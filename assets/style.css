@@ -754,7 +754,7 @@ html.head-mic .site-head { top: calc(-1 * var(--head-fold, 0px)); box-shadow: 0 
 
 .azi-side h2 { font-size: 1.3rem; margin: .2rem 0 .6rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .azi-side h2 a { font-family: var(--sans); font-size: .95rem; font-weight: 700; }
-.azi-news { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .6rem; }
+.azi-news { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
 .azi-news a { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: .8rem; align-items: center; padding: .7rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; font-weight: 700; line-height: 1.3; }
 .azi-news a:hover { border-color: var(--green); }
 .azi-news .zi { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 3.2rem; border-radius: 10px; background: var(--green-tint); color: var(--green-dark); font-size: 1.25rem; line-height: 1; }
@@ -844,7 +844,12 @@ html.head-mic .site-head { top: calc(-1 * var(--head-fold, 0px)); box-shadow: 0 
 /* the single header row has no room for 8 icons: text only there (icons stay in the second-row menu and the bottom bar);
    padding .35rem so the 8 Russian labels (with „Объявления”) fit at 1100px */
 @media (min-width: 1100px) { .site-head .head-menu .menu .ic { display: none; } .site-head .head-menu .menu a { padding: 0 .35rem; } .site-head .head-menu .menu { min-width: 0; } }
-.ap-link-2 { margin-top: .6rem; background: var(--card); border-color: var(--line); }
+.ap-link-2 { background: var(--card); border-color: var(--line); }
+/* Apartamentul meu și Bani: rândul lor, sub caseta adunării și anunțuri, nu în coloana anunțurilor (Art, 21.12.2026) */
+.azi { margin-bottom: 1rem; }
+.azi-linkuri { display: grid; gap: .6rem; margin: 0 0 1.75rem; }
+@media (min-width: 640px) { .azi-linkuri { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .azi-side h2 { margin-top: 0; } }
 .ap-link-2 .ap-ic { background: var(--green-tint); color: var(--green-dark); }
 /* phone: the emergency numbers are not in the bottom bar (Contact is), so the home page has a red button at the top */
 .avarii-btn { display: none; }
