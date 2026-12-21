@@ -2,6 +2,7 @@
    The rows, their explanations and the rates are written in the page from _data/bani.json; this script only
    puts the apartment's amounts in them, shows the saved apartment beside the title of the drop down and opens
    it when a link points into it (bani.html#cotizatie, #plati; the old apartament.html sends readers to #cotizatie).
+   An empty or 0 „Persoane” counts as 1 person: a flat always has at least one (Art, 21.12.2026).
    The apartment number stays on this device (apc-ap); the number of people is never saved.
    Loaded after site.js (window.APC). */
 (function () {
@@ -59,7 +60,7 @@
     rows[li.getAttribute('data-k')] = { li: li, val: v, calc: li.querySelector('.calc'), rate: v.innerHTML };
   });
   function r2(x) { return Math.round(x * 100) / 100; }
-  function count(el) { var n = parseInt(el.value, 10); return n >= 0 && n <= 30 ? n : null; }
+  function count(el) { var n = parseInt(el.value, 10); return n >= 1 && n <= 30 ? n : null; }
   function lei(x) { return fmt(x) + t(' lei', ' лей'); }
   function show(id, text) { var el = $(id); el.hidden = !text; el.textContent = text || ''; return el; }
   function row(k, amount, calc) {
@@ -87,28 +88,22 @@
       total.hidden = true; $('ap-ask').hidden = false; return;
     }
     $('ap-ask').hidden = true;
-    var m = fmt(area) + t(' m² × ', ' м² × '), n = count(persIn);
+    var m = fmt(area) + t(' m² × ', ' м² × '), typed = count(persIn), n = typed || 1;
     var apc = r2(area * R.asoc), im = r2(area * R.imgfl), small = document.createElement('small');
     row('asociatie', apc, m + fmt(R.asoc));
     row('fond', r2(area * R.fond), m + fmt(R.fond));
     row('imgfl', im, m + fmt(R.imgfl));
-    if (n === null) {
-      row('lift', null); row('deseuri', null);
-      total.textContent = lei(r2(apc + im)) + ' ';
-      small.textContent = t('pe lună, fără ascensor și deșeuri: scrieți numărul de persoane', 'в месяц, без лифта и отходов: укажите число жильцов');
-    } else {
-      row('lift', r2(n * R.lift), n + ' × ' + fmt(R.lift));
-      row('deseuri', r2(n * R.des), n + ' × ' + fmt(R.des));
-      total.textContent = lei(r2(apc + im + n * R.lift + n * R.des)) + ' ';
-      small.textContent = t('pe lună', 'в месяц');
-    }
+    row('lift', r2(n * R.lift), n + ' × ' + fmt(R.lift));
+    row('deseuri', r2(n * R.des), n + ' × ' + fmt(R.des));
+    total.textContent = lei(r2(apc + im + n * R.lift + n * R.des)) + ' ';
+    small.textContent = typed ? t('pe lună', 'в месяц') : t('pe lună, pentru 1 persoană', 'в месяц, на 1 человека');
     total.appendChild(small); total.hidden = false;
   }
 
   apIn.addEventListener('input', function () { if (apIn.value) m2In.value = ''; render(); });
   m2In.addEventListener('input', function () { if (m2In.value) apIn.value = ''; render(); });
   persIn.addEventListener('input', render);
-  function placeholders() { apIn.placeholder = t('ex. 45', 'напр. 45'); persIn.placeholder = t('ex. 2', 'напр. 2'); }
+  function placeholders() { apIn.placeholder = t('ex. 45', 'напр. 45'); persIn.placeholder = '1'; }
   placeholders(); APC.onLang(function () { render(); placeholders(); savedLabel(); });
   fetch('data/bani.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (b) {
     var p = {}; (b.pe_persoana || []).forEach(function (x) { p[x.id] = x.lei; });
