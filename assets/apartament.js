@@ -1,7 +1,9 @@
-/* APC Deleanu 3 — "Apartamentul meu" (apartament.html): the monthly bill of one apartment.
+/* APC Deleanu 3 — „Cât plătesc eu” on bani.html (details#cotizatie): the monthly bill of one apartment.
    The rows, their explanations and the rates are written in the page from _data/bani.json; this script only
-   puts the apartment's amounts in them. The apartment number stays on this device (apc-ap); the number of
-   people is never saved. Loaded after site.js (window.APC). */
+   puts the apartment's amounts in them, shows the saved apartment beside the title of the drop down and opens
+   it when a link points into it (bani.html#cotizatie, #plati; the old apartament.html sends readers to #cotizatie).
+   The apartment number stays on this device (apc-ap); the number of people is never saved.
+   Loaded after site.js (window.APC). */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
@@ -33,6 +35,21 @@
   }
   drawFacade();
 
+  // --- the drop down: opens by itself when the address points into it; its title shows the saved apartment
+  var box = $('cotizatie');
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    if (!box || !el || !box.contains(el)) return;
+    box.open = true;
+    if (el !== box) el.scrollIntoView();
+  }
+  openFromHash(); window.addEventListener('hashchange', openFromHash);
+  function savedLabel() {
+    var el = $('ap-saved'), s = APC.store.get('apc-ap'); if (!el) return;
+    el.textContent = s ? ' · ' + t('ap. ', 'кв. ') + s : ''; el.hidden = !s;
+  }
+  savedLabel(); document.addEventListener('apc:forget', savedLabel);
+
   // rates: from data/bani.json (generated from _data/bani.json); until it loads, the page shows the rates it was built with
   var R = null, APTS = {};
   var apIn = $('ap'), m2In = $('m2'), persIn = $('pers'), pick = function () {};
@@ -58,7 +75,7 @@
     if (raw && !a) {
       if (Object.keys(APTS).length) show('ap-err', t('Nu am găsit apartamentul „' + raw + '”. Verificați numărul: de la 1 la 216; unele au literă, de exemplu 24a.', 'Квартира «' + raw + '» не найдена. Проверьте номер: от 1 до 216; у некоторых есть буква, например 24a.'));
     } else if (a) {
-      area = a.m2; facadeSc = a.sc; APC.store.set('apc-ap', a.ap);
+      area = a.m2; facadeSc = a.sc; APC.store.set('apc-ap', a.ap); savedLabel();
       who = t('Apartamentul ' + a.ap + ' · scara ' + a.sc + ' · ' + fmt(a.m2) + ' m²', 'Квартира ' + a.ap + ' · подъезд ' + a.sc + ' · ' + fmt(a.m2) + ' м²');
     } else if (m2 > 0) {
       area = m2; who = t('Pentru ' + fmt(m2) + ' m²', 'Для ' + fmt(m2) + ' м²');
@@ -92,7 +109,7 @@
   m2In.addEventListener('input', function () { if (m2In.value) apIn.value = ''; render(); });
   persIn.addEventListener('input', render);
   function placeholders() { apIn.placeholder = t('ex. 45', 'напр. 45'); persIn.placeholder = t('ex. 2', 'напр. 2'); }
-  placeholders(); APC.onLang(function () { render(); placeholders(); });
+  placeholders(); APC.onLang(function () { render(); placeholders(); savedLabel(); });
   fetch('data/bani.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (b) {
     var p = {}; (b.pe_persoana || []).forEach(function (x) { p[x.id] = x.lei; });
     R = { asoc: b.tarif_asociatie, imgfl: b.tarif_imgfl, fond: b.componente[0].lei_m2, lift: p.lift, des: p.deseuri };

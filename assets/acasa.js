@@ -1,5 +1,5 @@
 /* APC Deleanu 3 — the home page: assembly notice, Viber, works, the saved apartment on the link card.
-   The calculator and the building drawing are on apartament.html (apartament.js).
+   The monthly bill of one apartment is on bani.html, in „Cât plătesc eu” (apartament.js).
    Loaded after site.js (window.APC). */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -56,7 +56,7 @@
   calendar();
 
 
-  // --- link card to apartament.html: the apartment the reader saved there, if any (it never leaves the device)
+  // --- link card to „Cât plătesc eu” (bani.html#cotizatie): the apartment the reader saved there, if any (it never leaves the device)
   (function () {
     var saved = APC.store.get('apc-ap'), el = $('ap-saved');
     if (saved && el) { el.textContent = ' · ' + t('ap. ', 'кв. ') + saved; el.hidden = false; }
